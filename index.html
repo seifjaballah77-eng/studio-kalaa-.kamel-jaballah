@@ -85,10 +85,10 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 .hero-copy{z-index:9;max-width:540px;padding:24px 28px 26px;background:linear-gradient(90deg,#080808f2 0%,#080808dc 72%,#08080800 100%);border-right:2px solid #c6a77a55;text-shadow:0 2px 12px #000}
 .photo-orbit{z-index:3;left:2%;right:-16%;top:30%;height:300px;opacity:.78}
 .photo-orbit img{width:clamp(155px,18vw,245px);height:clamp(205px,24vw,305px)}
-/* Two separated winding photo waterfalls, kept behind all page content */
-.scroll-photo-orbit{position:fixed;z-index:0;inset:0;pointer-events:none;overflow:hidden;opacity:.72}
+/* Main visual: two large, winding photo-noodle streams down both sides */
+.scroll-photo-orbit{position:fixed;z-index:0;inset:0;pointer-events:none;overflow:hidden;opacity:.9}
 .photo-orbit-ring{position:absolute;inset:0;transform:none}
-.scroll-photo-orbit img{position:absolute;left:0;top:0;width:clamp(105px,11vw,155px);height:clamp(145px,15vw,205px);object-fit:cover;border:1px solid #d6bd91;padding:4px;background:#111;box-shadow:0 12px 28px #0009;will-change:transform;backface-visibility:hidden}
+.scroll-photo-orbit img{position:absolute;left:0;top:0;width:clamp(125px,13vw,178px);height:clamp(170px,18vw,235px);object-fit:cover;border:1px solid #d6bd91;padding:4px;background:#111;box-shadow:0 14px 34px #000b;will-change:transform;backface-visibility:hidden;filter:saturate(1.08)}
 .scroll-photo-orbit img:nth-child(3n+1){border-radius:3px 18px 3px 18px}
 .scroll-photo-orbit img:nth-child(3n+2){border-radius:18px 3px 18px 3px}
 main{position:relative;z-index:1}
@@ -96,9 +96,8 @@ main{position:relative;z-index:1}
  .hero-copy{z-index:9;left:5vw;right:5vw;bottom:8%;padding:16px 18px;background:linear-gradient(90deg,#080808ed,#080808c9 78%,#08080855);max-width:none}
  .photo-orbit{top:27%;height:190px;opacity:.58}
  .photo-orbit img{width:clamp(125px,32vw,175px);height:clamp(165px,42vw,225px)}
- .scroll-photo-orbit{right:-112px;top:48%;width:250px;height:240px;opacity:.38}
- .scroll-photo-orbit img{width:94px;height:132px;margin:-66px 0 0 -47px}
- .scroll-photo-orbit img:nth-child(n){transform:rotateY(calc(var(--i) * 45deg)) translateZ(155px)}
+ .scroll-photo-orbit{inset:0;width:auto;height:auto;opacity:.82}
+ .scroll-photo-orbit img{width:clamp(76px,22vw,100px);height:clamp(108px,30vw,142px);padding:3px}
 }
 @media(max-width:800px){
  .hero-copy{z-index:9;left:5vw;right:5vw;bottom:8%;padding:16px 18px;background:linear-gradient(90deg,#080808ed,#080808c9 78%,#08080855);max-width:none}
@@ -248,17 +247,17 @@ function updatePhotoWaterfall(){
  if(waterfallFrame)return;
  waterfallFrame=true;
  requestAnimationFrame(()=>{
-  const step=290, loop=step*photoOrbitImages.length, scroll=window.scrollY;
-  const vh=window.innerHeight, vw=window.innerWidth;
+  const perSide=Math.ceil(photoOrbitImages.length/2), step=235;
+  const loop=step*perSide, scroll=window.scrollY, vh=window.innerHeight, vw=window.innerWidth;
+  const mobile=vw<=800, edge=mobile?8:Math.max(16,vw*.025);
+  const amplitude=mobile?Math.min(28,vw*.075):Math.min(72,vw*.055);
   photoOrbitImages.forEach((img,i)=>{
-   const y=((i*step-scroll*.78)%(loop+vh+step)+(loop+vh+step))%(loop+vh+step)-step;
-   const side=i%2===0?0:1;
-   const edge=Math.max(12,Math.min(42,vw*.035));
-   const amplitude=Math.min(34,vw*.035);
-   const wave=Math.sin(scroll*.002+i*1.35+y*.002)*amplitude;
+   const lane=Math.floor(i/2), side=i%2;
+   const y=((lane*step-scroll*.82)%(loop+vh+step)+(loop+vh+step))%(loop+vh+step)-step;
+   const wave=Math.sin(scroll*.0022+lane*1.48+y*.0018)*amplitude;
    const x=side===0?edge+wave:vw-img.offsetWidth-edge-wave;
-   const tilt=Math.sin(scroll*.0018+i*1.1)*7+(side===0?-3:3);
-   const scale=.9+Math.sin(i*1.6+scroll*.001)*.045;
+   const tilt=Math.sin(scroll*.0019+lane*1.25)*9+(side===0?-4:4);
+   const scale=.96+Math.sin(lane*1.7+scroll*.0012)*.035;
    img.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+tilt+'deg) scale('+scale+')';
   });
   waterfallFrame=false;
