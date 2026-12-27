@@ -25,6 +25,37 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 .reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
 @media(max-width:800px){.topbar{height:66px}.nav{gap:15px}.nav a:nth-child(2){display:none}.nav-cta{padding:10px}.hero{min-height:760px}.camera-wrap{width:92vw;right:-18%;top:17%;opacity:.9}.photo-orbit{top:39%;height:130px}.photo-orbit img{width:70px;height:95px}.hero-copy{bottom:10%;right:var(--pad);left:var(--pad)}.hero h1{font-size:clamp(55px,15vw,90px)}.hero-copy p{max-width:300px}.section{padding-top:90px;padding-bottom:90px}.section-head{display:block}.section-intro{margin-top:22px}.services{grid-template-columns:1fr}.service{height:440px}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:250px!important;margin:0!important}.gallery img:last-child{display:none}.contact{grid-template-columns:1fr;gap:30px}.statement{padding:100px var(--pad)}footer{gap:14px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Interactive CSS 3D camera — lightweight, no WebGL */
+.camera-wrap{perspective:1100px;touch-action:pan-y;display:grid;place-items:center}
+.camera-model{width: min(100%,690px);height:430px;position:relative;transform-style:preserve-3d;transform:rotateX(-7deg) rotateY(-17deg);cursor:grab;user-select:none;will-change:transform;transition:filter .25s}
+.camera-model:active{cursor:grabbing}
+.cam-body{position:absolute;width:76%;height:58%;left:12%;top:22%;border-radius:28px 30px 34px 28px;background:linear-gradient(145deg,#55565a 0%,#242529 18%,#111216 55%,#303136 100%);border:2px solid #68696b;box-shadow:inset 0 4px 7px #ffffff30,inset 0 -14px 22px #000b,18px 25px 38px #000b;transform:translateZ(35px);transform-style:preserve-3d}
+.cam-body:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff18;border-radius:21px}
+.cam-grip{position:absolute;right:-3%;top:9%;height:82%;width:20%;border-radius:8px 22px 22px 8px;background:linear-gradient(90deg,#17181b,#3b3c40 38%,#17181b);border:1px solid #555;transform:translateZ(10px);box-shadow:inset 5px 0 8px #ffffff12}
+.cam-brand{position:absolute;left:8%;top:12%;font:700 18px 'DM Sans';letter-spacing:.17em;color:#e7e4dc;direction:ltr;text-shadow:0 2px 3px #000}.cam-brand i{color:var(--gold);font-style:normal}
+.cam-viewfinder{position:absolute;left:37%;top:-18%;width:27%;height:19%;background:linear-gradient(145deg,#414247,#17181b);border:2px solid #666;border-radius:9px 9px 2px 2px;transform:translateZ(18px);box-shadow:inset 0 4px 6px #ffffff18}
+.cam-viewfinder span{position:absolute;inset:20% 22%;border-radius:4px;background:linear-gradient(135deg,#17191e,#08090c);border:1px solid #777}
+.cam-flash{position:absolute;left:15%;top:-7%;width:17%;height:9%;border-radius:5px;background:linear-gradient(#e8e4d8,#77736b 50%,#252525);border:1px solid #999;transform:translateZ(22px)}
+.cam-top{position:absolute;left:25%;top:12%;width:49%;height:13%;transform:translateZ(40px);transform-style:preserve-3d}
+.hotshoe{position:absolute;left:42%;top:-10px;width:24%;height:12px;border:2px solid #777;border-radius:4px;background:#17181b}
+.dial{position:absolute;right:4%;top:2px;width:38px;height:38px;border-radius:50%;border:5px dotted #999;background:radial-gradient(circle,#555 0 38%,#191a1d 42%);box-shadow:0 3px 5px #000}
+.shutter{position:absolute;right:-12%;top:0;width:17px;height:17px;border-radius:50%;background:linear-gradient(#ddd,#555);box-shadow:0 2px 4px #000}
+.screen-top{position:absolute;left:2%;top:0;padding:5px 9px;border-radius:4px;background:#101519;color:#a7d8bd;font:8px/1.2 'DM Sans';letter-spacing:.12em}
+.cam-lens{position:absolute;left:31%;top:18%;width:43%;aspect-ratio:1;border-radius:50%;transform:translateZ(65px);background:linear-gradient(135deg,#a0a0a0,#242424 24%,#0c0c0e 70%,#777);padding:10px;box-shadow:0 12px 20px #000c,inset 0 0 0 2px #aaa}
+.lens-rim{height:100%;border-radius:50%;padding:9px;background:repeating-conic-gradient(#777 0 2deg,#222 2deg 5deg);box-shadow:inset 0 0 0 2px #aaa,0 0 0 2px #111}
+.lens-ring{height:100%;border-radius:50%;padding:9px;background:linear-gradient(140deg,#111,#777 30%,#171717 65%,#555);box-shadow:inset 0 0 0 2px #888}
+.lens-glass{height:100%;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 48% 48%,#111b2b 0 12%,#1b3850 24%,#05070d 48%,#111 70%);border:3px solid #090a0c;box-shadow:inset 0 0 22px #000,0 0 15px #000}
+.lens-reflection{position:absolute;width:55%;height:25%;left:12%;top:15%;border-radius:50%;transform:rotate(-35deg);background:linear-gradient(90deg,#ffffff55,#8bc4d722,transparent);filter:blur(4px)}
+.lens-glass b{position:absolute;bottom:13%;left:0;right:0;text-align:center;color:#c4c7cb;font:9px 'DM Sans';letter-spacing:.22em}
+.lens-mark{position:absolute;bottom:-24px;left:0;right:0;text-align:center;color:#c9c5ba;font:9px 'DM Sans';letter-spacing:.18em;direction:ltr}
+.cam-status{position:absolute;left:8%;bottom:12%;font:8px 'DM Sans';letter-spacing:.16em;color:#9bc9a8;direction:ltr}
+.cam-side-button{position:absolute;right:-4%;top:35%;width:8px;height:42px;border-radius:5px;background:linear-gradient(90deg,#777,#222);transform:translateZ(5px)}
+.cam-bottom-line{position:absolute;left:5%;right:5%;bottom:7%;height:1px;background:#ffffff25}
+.cam-shadow{position:absolute;width:72%;height:17%;left:14%;bottom:7%;border-radius:50%;background:#000b;filter:blur(22px);transform:rotateX(78deg) translateZ(-30px)}
+.camera-hint{position:absolute;bottom:4%;right:20%;color:#aaa;font:10px 'Tajawal';letter-spacing:.08em;z-index:5}.camera-hint span{color:var(--gold);font-size:16px;margin-inline-start:8px}
+@media(max-width:800px){.camera-model{width:120%;height:330px;transform:scale(.83) rotateX(-7deg) rotateY(-17deg)}.camera-hint{right:28%;bottom:1%;font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -37,7 +68,18 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 <section class="hero" id="top">
 <div class="grid-floor"></div>
 <div class="camera-wrap" id="camera">
-<div class="camera-fallback"><div class="lens-glint"></div></div>
+<div class="camera-model" id="cameraModel" role="img" aria-label="كاميرا تصوير احترافية ثلاثية الأبعاد قابلة للتدوير">
+<div class="cam-top"><span class="hotshoe"></span><span class="dial"></span><span class="shutter"></span><span class="screen-top">4K<br>PHOTO</span></div>
+<div class="cam-body">
+<div class="cam-grip"></div><div class="cam-brand">KAMEL <i>J.</i></div>
+<div class="cam-viewfinder"><span></span></div>
+<div class="cam-flash"></div><div class="cam-status">● REC&nbsp;&nbsp; 01:28</div>
+<div class="cam-lens"><div class="lens-rim"><div class="lens-ring"><div class="lens-glass"><span class="lens-reflection"></span><b>50 mm</b></div></div></div><span class="lens-mark">1:1.8&nbsp; Ø 58</span></div>
+<div class="cam-side-button"></div><div class="cam-bottom-line"></div>
+</div>
+<div class="cam-shadow"></div>
+</div>
+<div class="camera-hint">اسحب الكاميرا لتدويرها <span>↔</span></div>
 </div>
 <div class="photo-orbit" aria-hidden="true">
 <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=240&auto=format&fit=crop&q=80" alt="">
@@ -85,6 +127,16 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 </main>
 <footer><span>© 2026 KAMEL JABALLAH STUDIO</span><span>PHOTOGRAPHY WITH INTENTION.</span></footer>
 <script>
+
+const model=document.getElementById('cameraModel');
+let drag=false,startX=0,startY=0,rotX=-7,rotY=-17;
+function renderCamera(){model.style.transform='rotateX('+rotX+'deg) rotateY('+rotY+'deg)';}
+model.addEventListener('pointerdown',e=>{drag=true;startX=e.clientX;startY=e.clientY;model.setPointerCapture(e.pointerId);});
+model.addEventListener('pointermove',e=>{if(!drag)return;rotY+=(e.clientX-startX)*.55;rotX-=(e.clientY-startY)*.38;rotX=Math.max(-32,Math.min(32,rotX));startX=e.clientX;startY=e.clientY;renderCamera();});
+function stopDrag(){drag=false;}
+model.addEventListener('pointerup',stopDrag);model.addEventListener('pointercancel',stopDrag);
+model.addEventListener('dblclick',()=>{rotX=-7;rotY=-17;renderCamera();});
+
 const camera=document.getElementById('camera');
 let ticking=false;
 function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=window.scrollY;camera.style.setProperty('--cam-y',Math.min(y*.22,150)+'px');camera.style.setProperty('--cam-r',Math.min(y*.018,10)+'deg');ticking=false;});}
