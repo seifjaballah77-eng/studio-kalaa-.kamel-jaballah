@@ -440,7 +440,7 @@ main{position:relative;z-index:1}
   return total;
  }
  function getFilmImages(){
-  const nodes=[...document.querySelectorAll('#work .photo-slot img, #gallery .photo-slot img, .hero .photo-orbit .photo-slot img')];
+  const nodes=[...document.querySelectorAll('#work .photo-slot img, #gallery .photo-slot img')];
   const seen=new Set(),out=[];
   nodes.forEach(im=>{
    if(!im.complete||!im.naturalWidth)return;
