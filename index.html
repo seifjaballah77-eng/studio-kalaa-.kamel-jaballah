@@ -56,6 +56,28 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 .camera-hint{position:absolute;bottom:4%;right:20%;color:#aaa;font:10px 'Tajawal';letter-spacing:.08em;z-index:5}.camera-hint span{color:var(--gold);font-size:16px;margin-inline-start:8px}
 @media(max-width:800px){.camera-model{width:120%;height:330px;transform:scale(.83) rotateX(-7deg) rotateY(-17deg)}.camera-hint{right:28%;bottom:1%;font-size:9px}}
 
+
+/* Camera controls, live view and real photo capture */
+.cam-top button{font:inherit;cursor:pointer}
+.mode-button{border:5px dotted #999;padding:0}
+.shutter-button{border:0}
+.shutter-button:active{transform:translateZ(2px) scale(.88)}
+.power-button{position:absolute;left:-15%;top:5%;width:29px;height:29px;border-radius:50%;border:1px solid #777;background:linear-gradient(145deg,#555,#151515);color:#ddd;font-size:18px;box-shadow:0 3px 5px #000;cursor:pointer;transform:translateZ(8px)}
+.power-button.on{color:#9de0ad;box-shadow:0 0 12px #5cba78}
+.cam-monitor{position:absolute;right:8%;top:17%;width:22%;height:27%;padding:5px;border:3px solid #777;border-radius:7px;background:#050709;box-shadow:0 4px 10px #000,inset 0 0 7px #000;transform:translateZ(22px);overflow:hidden}
+.cam-monitor video{width:100%;height:100%;object-fit:cover;display:block;background:radial-gradient(circle,#294052,#080b10);filter:saturate(.9)}
+.monitor-label{position:absolute;top:5px;left:6px;font:6px 'DM Sans';letter-spacing:.1em;color:#b9e6c3;background:#07110bbd;padding:2px 3px}
+.monitor-crosshair{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff9c;font:16px 'DM Sans';pointer-events:none}
+.camera-actions{position:absolute;z-index:7;right:8%;bottom:1%;display:flex;gap:7px;flex-wrap:wrap}
+.camera-actions button{border:1px solid #ffffff55;background:#111e;color:#eee;border-radius:30px;padding:9px 13px;font:11px 'Tajawal';cursor:pointer;backdrop-filter:blur(8px)}
+.camera-actions button:hover{background:#c6a77a;color:#111}
+.capture-preview{position:absolute;z-index:12;right:4%;bottom:13%;width:190px;padding:9px;background:#111;border:1px solid #c6a77a;border-radius:10px;box-shadow:0 15px 45px #000c}
+.capture-preview[hidden]{display:none}
+.capture-preview img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:5px}
+.capture-preview a{display:block;text-align:center;color:#e5c99d;padding:9px 0 2px;font:12px 'Tajawal'}
+.capture-preview button{position:absolute;left:5px;top:5px;border:0;border-radius:50%;width:24px;height:24px;background:#000b;color:white;cursor:pointer}
+@media(max-width:800px){.cam-monitor{width:25%;height:24%;right:5%;top:19%}.camera-actions{right:6%;bottom:-1%;gap:5px}.camera-actions button{font-size:10px;padding:7px 9px}.capture-preview{right:2%;bottom:11%;width:150px}.power-button{left:-10%}}
+
 </style>
 </head>
 <body>
@@ -69,17 +91,17 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 <div class="grid-floor"></div>
 <div class="camera-wrap" id="camera">
 <div class="camera-model" id="cameraModel" role="img" aria-label="كاميرا تصوير احترافية ثلاثية الأبعاد قابلة للتدوير">
-<div class="cam-top"><span class="hotshoe"></span><span class="dial"></span><span class="shutter"></span><span class="screen-top">4K<br>PHOTO</span></div>
+<div class="cam-top"><span class="hotshoe"></span><button class="dial mode-button" id="modeButton" type="button" title="تغيير نمط التصوير" aria-label="تغيير نمط التصوير"></button><button class="shutter shutter-button" id="shutterButton" type="button" title="التقاط صورة" aria-label="التقاط صورة"></button><button class="power-button" id="powerButton" type="button" title="تشغيل الكاميرا" aria-label="تشغيل الكاميرا">⏻</button><span class="screen-top">4K<br>PHOTO</span></div>
 <div class="cam-body">
 <div class="cam-grip"></div><div class="cam-brand">KAMEL <i>J.</i></div>
 <div class="cam-viewfinder"><span></span></div>
-<div class="cam-flash"></div><div class="cam-status">● REC&nbsp;&nbsp; 01:28</div>
+<div class="cam-flash"></div><div class="cam-status" id="camStatus">● CAMERA OFF</div><div class="cam-monitor"><video id="liveVideo" autoplay muted playsinline></video><div class="monitor-label" id="monitorLabel">LIVE VIEW</div><div class="monitor-crosshair">＋</div></div>
 <div class="cam-lens"><div class="lens-rim"><div class="lens-ring"><div class="lens-glass"><span class="lens-reflection"></span><b>50 mm</b></div></div></div><span class="lens-mark">1:1.8&nbsp; Ø 58</span></div>
 <div class="cam-side-button"></div><div class="cam-bottom-line"></div>
 </div>
 <div class="cam-shadow"></div>
 </div>
-<div class="camera-hint">اسحب الكاميرا لتدويرها <span>↔</span></div>
+<div class="camera-hint">اسحب للتدوير • زر التشغيل لتفعيل التصوير <span>↔</span></div><div class="camera-actions"><button type="button" id="startCamera">تشغيل الكاميرا</button><button type="button" id="takePhoto">التقاط صورة</button><button type="button" id="switchMode">تغيير النمط</button></div><div class="capture-preview" id="capturePreview" hidden><button type="button" id="closePreview" aria-label="إغلاق">×</button><img id="capturedPhoto" alt="الصورة التي التقطتها"><a id="downloadPhoto" download="kamel-studio-photo.png">حفظ الصورة</a></div><canvas id="photoCanvas" hidden></canvas>
 </div>
 <div class="photo-orbit" aria-hidden="true">
 <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=240&auto=format&fit=crop&q=80" alt="">
@@ -127,6 +149,42 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 </main>
 <footer><span>© 2026 KAMEL JABALLAH STUDIO</span><span>PHOTOGRAPHY WITH INTENTION.</span></footer>
 <script>
+
+
+const liveVideo=document.getElementById('liveVideo');
+const camStatus=document.getElementById('camStatus');
+const powerButton=document.getElementById('powerButton');
+const capturePreview=document.getElementById('capturePreview');
+const photoCanvas=document.getElementById('photoCanvas');
+let cameraStream=null,photoMode=0;
+const photoFilters=['none','sepia(.35) contrast(1.08)','grayscale(.85) contrast(1.12)','saturate(1.35) contrast(1.05)'];
+const photoModeNames=['NATURAL','WARM','MONO','VIVID'];
+async function startLiveCamera(){
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;liveVideo.srcObject=null;powerButton.classList.remove('on');camStatus.textContent='● CAMERA OFF';return;}
+ try{
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  liveVideo.srcObject=cameraStream;await liveVideo.play();powerButton.classList.add('on');camStatus.textContent='● LIVE • '+photoModeNames[photoMode];document.getElementById('monitorLabel').textContent='LIVE VIEW';
+ }catch(err){camStatus.textContent='● ALLOW CAMERA';alert('للتصوير الحقيقي، اسمح للموقع باستخدام الكاميرا من نافذة المتصفح.');}
+}
+function changePhotoMode(){
+ photoMode=(photoMode+1)%photoFilters.length;liveVideo.style.filter=photoFilters[photoMode];
+ camStatus.textContent=(cameraStream?'● LIVE • ':'● MODE • ')+photoModeNames[photoMode];
+ document.getElementById('monitorLabel').textContent=photoModeNames[photoMode];
+}
+function captureRealPhoto(){
+ if(!cameraStream||!liveVideo.videoWidth){alert('شغّل الكاميرا أولاً بالضغط على زر التشغيل.');return;}
+ photoCanvas.width=liveVideo.videoWidth;photoCanvas.height=liveVideo.videoHeight;
+ const ctx=photoCanvas.getContext('2d');ctx.filter=photoFilters[photoMode];ctx.drawImage(liveVideo,0,0,photoCanvas.width,photoCanvas.height);
+ const url=photoCanvas.toDataURL('image/png');document.getElementById('capturedPhoto').src=url;document.getElementById('downloadPhoto').href=url;
+ capturePreview.hidden=false;camStatus.textContent='● PHOTO CAPTURED';
+}
+powerButton.addEventListener('click',startLiveCamera);
+document.getElementById('startCamera').addEventListener('click',startLiveCamera);
+document.getElementById('shutterButton').addEventListener('click',captureRealPhoto);
+document.getElementById('takePhoto').addEventListener('click',captureRealPhoto);
+document.getElementById('modeButton').addEventListener('click',changePhotoMode);
+document.getElementById('switchMode').addEventListener('click',changePhotoMode);
+document.getElementById('closePreview').addEventListener('click',()=>capturePreview.hidden=true);
 
 const model=document.getElementById('cameraModel');
 let drag=false,startX=0,startY=0,rotX=-7,rotY=-17;
