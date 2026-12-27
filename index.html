@@ -434,8 +434,33 @@ main{position:relative;z-index:1}
    if(couple)ctx.fillText(couple,W-160,930);
    ctx.fillStyle='#635b50';ctx.font='18px sans-serif';ctx.fillText((descInput.value||'').slice(0,70),W-160,970);
    ctx.textAlign='center';ctx.direction='ltr';ctx.fillStyle='#8c806d';ctx.font='13px sans-serif';ctx.fillText(String(spreadIndex+1).padStart(2,'0')+'  /  '+String(spreads).padStart(2,'0'),W/2,H-78);
-   // Subtle page-turn fade between spreads; no aggressive zoom or pixel-stretching.
-   if(local<.08&&spreadIndex>0){ctx.fillStyle='rgba(8,8,8,'+(1-local/.08)*.24+')';ctx.fillRect(68,62,W-136,H-124);}
+   // A soft page-curl sweep at the end of each spread.
+   if(spreadIndex<spreads-1&&local>.82){
+    const flip=Math.min(1,(local-.82)/.18),edge=W-68-flip*(W-136);
+    const curl= Math.sin(flip*Math.PI)*72;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(edge,62);
+    ctx.quadraticCurveTo(edge-curl, H/2, edge, H-62);
+    ctx.lineTo(W-68,H-62);
+    ctx.lineTo(W-68,62);
+    ctx.closePath();
+    const page=ctx.createLinearGradient(edge-curl,0,W-68,0);
+    page.addColorStop(0,'#b9ad99');
+    page.addColorStop(.12,'#fffdf7');
+    page.addColorStop(1,'#e5dccd');
+    ctx.fillStyle=page;ctx.shadowColor='rgba(0,0,0,.34)';ctx.shadowBlur=26;ctx.shadowOffsetX=-12;
+    ctx.fill();
+    ctx.shadowColor='transparent';
+    ctx.beginPath();ctx.moveTo(edge,62);ctx.quadraticCurveTo(edge-curl,H/2,edge,H-62);
+    ctx.strokeStyle='rgba(91,72,48,.42)';ctx.lineWidth=3;ctx.stroke();
+    ctx.restore();
+   }
+   // Brief settle after the new spread appears.
+   if(local<.07&&spreadIndex>0){
+    ctx.fillStyle='rgba(255,255,255,'+(1-local/.07)*.12+')';
+    ctx.fillRect(68,62,W-136,H-124);
+   }
   }
   return total;
  }
