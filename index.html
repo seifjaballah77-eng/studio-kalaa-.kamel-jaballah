@@ -401,18 +401,24 @@ body.studio-app .film-stage{z-index:1000}
   slot.append(add,input);
  });
  const controls=document.querySelector('.studio-controls');
+ const originalSteps=[...controls.querySelectorAll('.studio-step')];
+ const mainFields=controls.querySelector('.edit-fields:not(.couple-fields)');
+ const coupleFields=controls.querySelector('.couple-fields');
+ const mediaLibrary=controls.querySelector('.media-library');
+ const mediaNote=controls.querySelector('.studio-media-note');
+ const durationFields=[...controls.querySelectorAll('.duration-field')];
  const tabSpecs=[
-  {id:'media',label:'الوسائط',nodes:['.media-library','.studio-step:nth-of-type(2)','.studio-media-note']},
-  {id:'text',label:'النصوص',nodes:['.studio-step:nth-of-type(4)','.edit-fields:not(.couple-fields)']},
-  {id:'names',label:'الأسماء',nodes:['.studio-step:nth-of-type(6)','.couple-fields']},
-  {id:'motion',label:'الحركة',nodes:['.studio-step:nth-of-type(8)','.duration-field']}
+  {id:'media',label:'الوسائط',nodes:[mediaLibrary,originalSteps[0],mediaNote]},
+  {id:'text',label:'النصوص',nodes:[originalSteps[1],mainFields]},
+  {id:'names',label:'الأسماء',nodes:[originalSteps[2],coupleFields]},
+  {id:'motion',label:'الحركة',nodes:[originalSteps[3],...durationFields]}
  ];
  const tabBar=document.createElement('div');tabBar.className='studio-tabs';tabBar.setAttribute('role','tablist');controls.prepend(tabBar);
  const panelMap={};
- tabSpecs.forEach((spec,index)=>{
+ tabSpecs.forEach(spec=>{
   const panel=document.createElement('div');panel.className='studio-panel';panel.dataset.panel=spec.id;
   const heading=document.createElement('h3');heading.className='studio-panel-title';heading.textContent=spec.label;panel.append(heading);
-  spec.nodes.forEach(selector=>{const node=controls.querySelector(selector);if(node)panel.append(node);});
+  spec.nodes.filter(Boolean).forEach(node=>panel.append(node));
   controls.append(panel);panelMap[spec.id]=panel;
   const button=document.createElement('button');button.type='button';button.textContent=spec.label;button.setAttribute('role','tab');button.addEventListener('click',()=>activateStudioTab(spec.id));tabBar.append(button);
  });
@@ -421,7 +427,6 @@ body.studio-app .film-stage{z-index:1000}
   [...tabBar.children].forEach((button,index)=>{const active=tabSpecs[index].id===id;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});
  }
  activateStudioTab('media');
-
  const mediaItems=[];
  const mediaInput=document.getElementById('mediaUpload'),mediaList=document.getElementById('mediaList'),mediaCount=document.getElementById('mediaCount');
  function renderMediaLibrary(){
