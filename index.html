@@ -83,12 +83,29 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 .hero-copy{z-index:9;max-width:540px;padding:24px 28px 26px;background:linear-gradient(90deg,#080808f2 0%,#080808dc 72%,#08080800 100%);border-right:2px solid #c6a77a55;text-shadow:0 2px 12px #000}
 .photo-orbit{z-index:3;left:2%;right:-16%;top:30%;height:300px;opacity:.78}
 .photo-orbit img{width:clamp(155px,18vw,245px);height:clamp(205px,24vw,305px)}
-/* A vertical photo trail travels with the visitor while scrolling */
-.scroll-photo-trail{position:fixed;z-index:1;top:17vh;right:2vw;width:150px;display:flex;flex-direction:column;gap:22px;pointer-events:none;will-change:transform;opacity:.78}
-.scroll-photo-trail img{width:100%;height:185px;object-fit:cover;border:1px solid #c6a77a99;padding:4px;background:#101010;box-shadow:0 12px 35px #000b;transform:rotate(3deg)}
-.scroll-photo-trail img:nth-child(even){transform:rotate(-4deg) translateX(-12px)}
+/* Floating 3D photo orbit — stays around the page as you scroll */
+.scroll-photo-orbit{position:fixed;z-index:1;right:2vw;top:50%;width:330px;height:300px;transform:translateY(-50%);perspective:1050px;pointer-events:none;opacity:.78;filter:drop-shadow(0 18px 30px #000b)}
+.photo-orbit-ring{position:absolute;inset:0;transform-style:preserve-3d;animation:photoOrbitSpin 34s linear infinite}
+.scroll-photo-orbit img{position:absolute;left:50%;top:50%;width:126px;height:174px;margin:-87px 0 0 -63px;object-fit:cover;border:1px solid #d6bd91;padding:4px;background:#111;box-shadow:0 12px 30px #000b;backface-visibility:hidden}
+.scroll-photo-orbit img:nth-child(1){transform:rotateY(0deg) translateZ(220px)}
+.scroll-photo-orbit img:nth-child(2){transform:rotateY(45deg) translateZ(220px)}
+.scroll-photo-orbit img:nth-child(3){transform:rotateY(90deg) translateZ(220px)}
+.scroll-photo-orbit img:nth-child(4){transform:rotateY(135deg) translateZ(220px)}
+.scroll-photo-orbit img:nth-child(5){transform:rotateY(180deg) translateZ(220px)}
+.scroll-photo-orbit img:nth-child(6){transform:rotateY(225deg) translateZ(220px)}
+.scroll-photo-orbit img:nth-child(7){transform:rotateY(270deg) translateZ(220px)}
+.scroll-photo-orbit img:nth-child(8){transform:rotateY(315deg) translateZ(220px)}
+@keyframes photoOrbitSpin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 .section,.statement,.contact{position:relative}
 .section>* ,.statement>* ,.contact>*{position:relative;z-index:2}
+@media(max-width:800px){
+ .hero-copy{z-index:9;left:5vw;right:5vw;bottom:8%;padding:16px 18px;background:linear-gradient(90deg,#080808ed,#080808c9 78%,#08080855);max-width:none}
+ .photo-orbit{top:27%;height:190px;opacity:.58}
+ .photo-orbit img{width:clamp(125px,32vw,175px);height:clamp(165px,42vw,225px)}
+ .scroll-photo-orbit{right:-112px;top:48%;width:250px;height:240px;opacity:.38}
+ .scroll-photo-orbit img{width:94px;height:132px;margin:-66px 0 0 -47px}
+ .scroll-photo-orbit img:nth-child(n){transform:rotateY(calc(var(--i) * 45deg)) translateZ(155px)}
+}
 @media(max-width:800px){
  .hero-copy{z-index:9;left:5vw;right:5vw;bottom:8%;padding:16px 18px;background:linear-gradient(90deg,#080808ed,#080808c9 78%,#08080855);max-width:none}
  .photo-orbit{top:27%;height:190px;opacity:.58}
@@ -105,16 +122,16 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 <nav class="nav"><a href="#work">WORK</a><a href="#gallery">GALLERY</a><a href="#contact">CONTACT</a></nav>
 <a class="nav-cta" href="#contact">BOOK A SESSION ↗</a>
 </header>
-<div class="scroll-photo-trail" id="scrollPhotoTrail" aria-hidden="true">
-<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=420&auto=format&fit=crop&q=80" alt="">
-<img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=420&auto=format&fit=crop&q=80" alt="">
-<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=420&auto=format&fit=crop&q=80" alt="">
-<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=420&auto=format&fit=crop&q=80" alt="">
-<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=420&auto=format&fit=crop&q=80" alt="">
-<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=420&auto=format&fit=crop&q=80" alt="">
-<img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=420&auto=format&fit=crop&q=80" alt="">
-<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=420&auto=format&fit=crop&q=80" alt="">
-</div>
+<div class="scroll-photo-orbit" aria-hidden="true"><div class="photo-orbit-ring">
+<img style="--i:0" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&auto=format&fit=crop&q=82" alt="">
+<img style="--i:1" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=500&auto=format&fit=crop&q=82" alt="">
+<img style="--i:2" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=82" alt="">
+<img style="--i:3" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&auto=format&fit=crop&q=82" alt="">
+<img style="--i:4" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=82" alt="">
+<img style="--i:5" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&auto=format&fit=crop&q=82" alt="">
+<img style="--i:6" src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=500&auto=format&fit=crop&q=82" alt="">
+<img style="--i:7" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&auto=format&fit=crop&q=82" alt="">
+</div></div>
 
 <main>
 <section class="hero" id="top">
@@ -230,16 +247,10 @@ let ticking=false;
 function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=window.scrollY;camera.style.setProperty('--cam-y',Math.min(y*.22,150)+'px');camera.style.setProperty('--cam-r',Math.min(y*.018,10)+'deg');ticking=false;});}
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-// Move the additional photo strip in sync with page scrolling.
-const scrollPhotoTrail=document.getElementById('scrollPhotoTrail');
-let photoTrailTick=false;
+// Scrolling advances the 3D orbit while its rotation continues smoothly.
+const photoOrbitRing=document.querySelector('.photo-orbit-ring');
 window.addEventListener('scroll',()=>{
- if(photoTrailTick)return;
- photoTrailTick=true;
- requestAnimationFrame(()=>{
-  if(scrollPhotoTrail)scrollPhotoTrail.style.transform='translateY('+(-window.scrollY*.24)+'px)';
-  photoTrailTick=false;
- });
+ if(photoOrbitRing)photoOrbitRing.style.animationDelay=(-window.scrollY*.018)+'s';
 },{passive:true});
 
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
