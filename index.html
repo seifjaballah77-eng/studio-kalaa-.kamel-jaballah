@@ -140,12 +140,60 @@ main{position:relative;z-index:1}
 #exportStatus{color:#aaa;font-size:13px}
 @media(max-width:800px){.gallery .gallery-photo-slot{height:250px!important;margin:0!important}.photo-orbit .orbit-photo-slot{width:clamp(125px,32vw,175px);height:clamp(165px,42vw,225px)}.scroll-photo-orbit .waterfall-photo-slot{width:clamp(76px,22vw,100px);height:clamp(108px,30vw,142px)}.customizer{padding:75px var(--pad)}.customizer-head{align-items:flex-start}.export-mark{font-size:16px;padding:12px}.edit-fields{grid-template-columns:1fr}.couple-names{font-size:24px}}
 
+
+/* Organized creative desk layout */
+.studio-topline{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;padding-bottom:25px;border-bottom:1px solid #c6a77a35}
+.studio-topline h2{font:italic clamp(38px,5vw,62px) 'Playfair Display';margin:10px 0}
+.studio-topline p{color:#a7a19a;margin:0;line-height:1.8}
+.studio-status{display:flex;align-items:center;gap:9px;color:#bcb3a6;font-size:12px;white-space:nowrap}
+.studio-status b{color:#c6a77a;font:10px 'DM Sans';letter-spacing:.12em;margin-inline-start:10px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#c6a77a;box-shadow:0 0 12px #c6a77a}
+.studio-workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:22px;align-items:start}
+.studio-controls,.studio-preview{background:#0d0d0d;border:1px solid #ffffff16;padding:22px}
+.studio-step{display:flex;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid #ffffff17}
+.studio-step>span:first-child{font:12px 'DM Sans';color:#c6a77a;border:1px solid #c6a77a55;padding:7px 9px}
+.studio-step div{display:flex;flex-direction:column;gap:4px}
+.studio-step b{font-size:15px;color:#f0e9dc}
+.studio-step small{font-size:11px;color:#817d76;line-height:1.5}
+.studio-step .step-state{margin-inline-start:auto;color:#9c8a6e;font:9px 'DM Sans';letter-spacing:.17em}
+.studio-media-note{display:flex;align-items:center;gap:14px;background:#17140f;padding:16px;margin:16px 0 22px;border:1px solid #c6a77a30}
+.media-icon{width:42px;height:42px;flex:0 0 auto;border:1px dashed #c6a77a;color:#c6a77a;display:grid;place-items:center;font:26px 'DM Sans'}
+.studio-media-note b{color:#e6d6bc;font-size:13px}.studio-media-note p{color:#918a80;font-size:11px;line-height:1.6;margin:5px 0}.studio-media-note a{color:#c6a77a;font-size:11px}
+.studio-controls .edit-fields{padding:15px 0 20px;gap:12px}
+.studio-controls .edit-fields label{font-size:12px}
+.studio-controls .edit-fields input,.studio-controls select{padding:12px;font-size:13px}
+.duration-field{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:15px;color:#d8c7aa;font-size:12px}
+.duration-field select{background:#090909;border:1px solid #ffffff2b;color:#f4f1eb;padding:10px 14px;min-width:130px}
+.studio-preview{position:sticky;top:22px}
+.preview-top{display:flex;justify-content:space-between;color:#9a8c75;font:9px 'DM Sans';letter-spacing:.2em;margin-bottom:13px}
+.preview-screen{aspect-ratio:16/9;position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 35%,#5a452b 0,#241d16 24%,#090909 70%);padding:7%;display:flex;flex-direction:column;justify-content:center;isolation:isolate}
+.preview-screen:before,.preview-screen:after{content:'';position:absolute;border:1px solid #d1b17b55;border-radius:50%;width:65%;aspect-ratio:1;right:-13%;top:-42%;z-index:-1}
+.preview-screen:after{width:45%;right:-4%;top:-25%;border-color:#d1b17b33}
+.preview-glow{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#c6a77a12 52%,transparent 70%);z-index:-1}
+.preview-kicker{font:8px 'DM Sans';letter-spacing:.22em;color:#c6a77a;direction:ltr;text-align:left}
+.preview-title{font:italic clamp(22px,3vw,43px)/1.05 'Playfair Display';color:#f5f0e8;direction:ltr;text-align:left;margin:14px 0}
+.preview-desc{font:clamp(9px,1vw,12px) 'Tajawal';color:#c2b8a9;max-width:80%;line-height:1.7}
+.preview-couple{color:#d7b578;font:italic clamp(13px,1.6vw,20px) 'Playfair Display';margin-top:18px}
+.preview-bottom{position:absolute;bottom:6%;left:7%;right:7%;display:flex;justify-content:space-between;color:#a3947b;font:7px 'DM Sans';letter-spacing:.16em;direction:ltr}
+.preview-caption{display:flex;justify-content:space-between;gap:8px;color:#777;font-size:10px;margin:11px 0 23px}
+.export-box{border-top:1px solid #ffffff20;padding-top:18px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.export-box>div:first-child{display:flex;flex-direction:column;gap:5px}
+.export-box b{font-size:13px;color:#e9dfce}.export-box small{font-size:10px;color:#827c73}
+.export-box .export-mark{font-size:15px;padding:8px 12px}
+.export-box .export-mark span{font-size:7px}
+.export-box button{grid-column:1/-1;background:#c6a77a;color:#090909;border:0;padding:14px;font:700 13px 'Tajawal';cursor:pointer}
+.export-box button:disabled{opacity:.5;cursor:wait}
+.export-box #exportStatus{grid-column:1/-1;color:#8f887e;font-size:10px}
+#coupleNamesDisplay{margin-top:28px}
+@media(max-width:900px){.studio-workspace{grid-template-columns:1fr}.studio-preview{position:static;grid-row:1}.studio-topline{align-items:flex-start;flex-direction:column}.studio-status{align-self:flex-end}}
+@media(max-width:520px){.studio-controls,.studio-preview{padding:15px}.studio-step .step-state{display:none}.preview-title{font-size:30px}.preview-desc{font-size:10px}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
 <a class="brand" href="#">KAMEL JABALLAH <span style="color:var(--gold)">/ STUDIO</span></a>
-<nav class="nav"><a href="#work">WORK</a><a href="#gallery">GALLERY</a><a href="#contact">CONTACT</a></nav>
+<nav class="nav"><a href="#work">WORK</a><a href="#gallery">GALLERY</a><a href="#edit-studio">STUDIO</a><a href="#contact">CONTACT</a></nav>
 <a class="nav-cta" href="#contact">BOOK A SESSION ↗</a>
 </header>
 <div class="scroll-photo-orbit" aria-hidden="true"><div class="photo-orbit-ring">
@@ -214,17 +262,40 @@ main{position:relative;z-index:1}
 </section>
 
 <section class="customizer" id="edit-studio">
- <div class="customizer-head"><div><div class="eyebrow">YOUR CREATIVE STUDIO</div><h2>اصنع فيلمك الخاص</h2><p>أضف صورك من علامات ＋، وعدّل النصوص وأسماء العروسين، ثم صدّر العرض كفيديو.</p></div><div class="export-mark">MP4<br><span>VIDEO STUDIO</span></div></div>
- <div class="edit-fields">
-  <label>العنوان الرئيسي<input id="editTitle" value="Every frame. Every story."></label>
-  <label>الوصف الرئيسي<input id="editDescription" value="نحوّل اللحظات العابرة إلى صور تبقى معك."></label>
-  <label>وصف معرض الصور<input id="editGallery" value="مجموعة مختارة من اللحظات والوجوه والتفاصيل."></label>
-  <label>العبارة السينمائية<input id="editQuote" value="A photograph is more than an image. It is a feeling you can return to."></label>
-  <label>اسم العروس<input id="brideName" placeholder="اسم العروس"></label>
-  <label>اسم العريس<input id="groomName" placeholder="اسم العريس"></label>
-  <label>مدة كل صورة<select id="slideDuration"><option value="3">3 ثوانٍ</option><option value="4" selected>4 ثوانٍ</option><option value="5">5 ثوانٍ</option><option value="6">6 ثوانٍ</option></select></label>
+ <div class="studio-topline"><div><div class="eyebrow">KAMEL JABALLAH / CREATIVE DESK</div><h2>استوديو صناعة الفيلم</h2><p>رتّب محتواك أولاً. هذه مساحة التحكم التي سنبني عليها حركة الفيلم السينمائية.</p></div><div class="studio-status"><span class="status-dot"></span> مساحة العمل جاهزة <b>01 / 03</b></div></div>
+ <div class="studio-workspace">
+  <div class="studio-controls">
+   <div class="studio-step"><span>01</span><div><b>الصور والمشاهد</b><small>اختر صورك من علامات ＋ الموجودة على الصور في الموقع.</small></div><span class="step-state">MEDIA</span></div>
+   <div class="studio-media-note"><div class="media-icon">＋</div><div><b>إدارة الصور</b><p>استبدل الصور التجريبية بصور الاستوديو. كل صورة تحتفظ بمكانها في المشهد.</p><a href="#gallery">الذهاب إلى معرض الصور ↗</a></div></div>
+   <div class="studio-step"><span>02</span><div><b>النصوص والعناوين</b><small>خصص الكلمات التي ستظهر داخل الفيلم.</small></div><span class="step-state">TEXT</span></div>
+   <div class="edit-fields">
+    <label>العنوان الرئيسي<input id="editTitle" value="Every frame. Every story."></label>
+    <label>الوصف الرئيسي<input id="editDescription" value="نحوّل اللحظات العابرة إلى صور تبقى معك."></label>
+    <label>وصف معرض الصور<input id="editGallery" value="مجموعة مختارة من اللحظات والوجوه والتفاصيل."></label>
+    <label>العبارة السينمائية<input id="editQuote" value="A photograph is more than an image. It is a feeling you can return to."></label>
+   </div>
+   <div class="studio-step"><span>03</span><div><b>بطاقة العروسين</b><small>الأسماء تظهر بلمسة ذهبية داخل الفيلم.</small></div><span class="step-state">NAMES</span></div>
+   <div class="edit-fields couple-fields">
+    <label>اسم العروس<input id="brideName" placeholder="اسم العروس"></label>
+    <label>اسم العريس<input id="groomName" placeholder="اسم العريس"></label>
+   </div>
+   <div class="studio-step"><span>04</span><div><b>إعدادات العرض</b><small>حدد إيقاع المشاهد قبل الإخراج.</small></div><span class="step-state">TIMING</span></div>
+   <label class="duration-field">مدة المشهد<select id="slideDuration"><option value="3">3 ثوانٍ</option><option value="4" selected>4 ثوانٍ</option><option value="5">5 ثوانٍ</option><option value="6">6 ثوانٍ</option></select></label>
+  </div>
+  <aside class="studio-preview">
+   <div class="preview-top"><span>LIVE PREVIEW</span><span>16 : 9</span></div>
+   <div class="preview-screen" id="liveStudioPreview">
+    <div class="preview-glow"></div><div class="preview-kicker">KAMEL JABALLAH / STUDIO</div>
+    <div class="preview-title" id="livePreviewTitle">Every frame.<br>Every story.</div>
+    <div class="preview-desc" id="livePreviewDesc">نحوّل اللحظات العابرة إلى صور تبقى معك.</div>
+    <div class="preview-couple" id="livePreviewCouple">أسماء العروسين</div>
+    <div class="preview-bottom"><span>MONASTIR · TUNISIA</span><span>01 — FILM</span></div>
+   </div>
+   <div class="preview-caption"><span>معاينة الهوية النصية</span><span>تتحدث تلقائياً مع التعديلات</span></div>
+   <div class="export-box"><div><b>تجهيز الفيلم النهائي</b><small>حركة الصور والنصوص + إخراج فيديو</small></div><div class="export-mark">MP4</div><button id="exportVideo" type="button">⏵ تصدير الفيديو</button><span id="exportStatus">أضف صورك ثم ابدأ الإخراج.</span></div>
+  </aside>
  </div>
- <div class="export-row"><button id="exportVideo" type="button">⏵ تصدير الفيديو</button><span id="exportStatus">أضف صورك أولاً ثم ابدأ الإخراج.</span></div>
+ <p class="couple-names" id="coupleNamesDisplay">أسماء العروسين ستظهر هنا بالذهبي</p>
  <canvas id="movieCanvas" width="1920" height="1080" hidden></canvas>
 </section>
 <section class="contact" id="contact">
@@ -267,6 +338,11 @@ main{position:relative;z-index:1}
   const quote=document.querySelector('.statement p');if(quote&&quoteInput.value){const q=quoteInput.value.split(/\\s+(?=It is a feeling)/);quote.textContent='“'+quoteInput.value+'”';}
   const a=bride.value.trim(),b=groom.value.trim();
   names.textContent=a||b?(a+'  ♥  '+b):'أسماء العروسين ستظهر هنا بالذهبي';
+ const previewTitle=document.getElementById('livePreviewTitle'),previewDesc=document.getElementById('livePreviewDesc'),previewCouple=document.getElementById('livePreviewCouple');
+ if(previewTitle)previewTitle.innerHTML=title.replace(/\\.\\s*/g,'.<br>');
+ if(previewDesc)previewDesc.textContent=descInput.value;
+ if(previewCouple)previewCouple.textContent=(a||b)?(a+'  ♥  '+b):'أسماء العروسين';
+
   galleryNames.textContent=a||b?(a+'  ♥  '+b):'أسماء العروسين بالذهبي';
  }
  [titleInput,descInput,galleryInput,quoteInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));
