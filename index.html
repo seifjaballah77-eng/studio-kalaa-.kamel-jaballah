@@ -281,7 +281,7 @@ body.studio-app .studio-controls{min-width:0}
 .studio-panel .duration-field{margin:13px 0}.studio-panel .duration-field select{display:block}
 .media-library{background:transparent;border:0;padding:0;margin:0}
 .media-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.media-library-head b{font-size:16px;color:#f3eee5}.media-library-head small{color:#96979b;font-size:11px}
+.media-library-head b{font-size:16px;color:#f3eee5}.media-library-head small{color:#96979b;font-size:11px}.media-privacy-note{margin:12px 0 0;padding:10px 12px;border:1px solid #ffffff12;border-radius:8px;background:#ffffff04;color:#98989b;font-size:10px;line-height:1.8}
 .media-add-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #dec49a;border-radius:9px;background:linear-gradient(135deg,#d8bd91,#b99561);color:#17130d;padding:11px 14px;cursor:pointer;font-size:12px;font-weight:800;white-space:nowrap}
 .media-add-btn input{display:none}
 .media-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
@@ -312,7 +312,7 @@ body.studio-app .export-mark{border:1px solid #c9aa7866;color:var(--studio-gold)
 .director-actions button:disabled{opacity:.48;cursor:wait}
 #exportStatus{display:block;margin-top:11px;color:#aaa;font-size:11px;line-height:1.8;min-height:22px}
 body.studio-app .couple-names{max-width:1540px;margin:14px auto;color:var(--studio-gold)}
-body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
+body.studio-app .film-stage{z-index:2000;background:#050505f5}
 .film-stage-inner{width:min(1180px,100%)}.film-stage canvas{max-height:78vh;object-fit:contain;border-radius:8px}.film-stage-bar button{border-radius:7px}
 @media(max-width:1000px){body.studio-app .studio-workspace{grid-template-columns:minmax(0,1fr)}body.studio-app .studio-preview{position:relative;top:auto;order:-1}body.studio-app .studio-controls{order:1}body.studio-app .studio-topline{align-items:flex-start}}
 @media(max-width:560px){body.studio-app .customizer{padding:20px 12px 36px}body.studio-app .studio-topline{display:block}body.studio-app .studio-status{display:inline-flex;margin-top:14px}.studio-panel{padding:13px}.studio-tabs button{font-size:12px;padding:11px 4px}.media-list{grid-template-columns:repeat(2,minmax(0,1fr))}.media-card img,.media-card video{height:100px}.quality-row{grid-template-columns:1fr}.director-actions{grid-template-columns:1fr}body.studio-app .preview-title{font-size:clamp(24px,7vw,38px)}body.studio-app .preview-desc{font-size:10px}}
@@ -391,7 +391,7 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
 </section>
 
 <section class="customizer" id="edit-studio">
- <div class="studio-topline"><div><div class="eyebrow">KAMEL JABALLAH / CREATIVE DESK</div><h2>استوديو صناعة الفيلم</h2><p>رتّب محتواك أولاً. هذه مساحة التحكم التي سنبني عليها حركة الفيلم السينمائية.</p></div><div class="studio-status"><span class="status-dot"></span> مساحة العمل جاهزة <b>01 / 03</b></div></div>
+ <div class="studio-topline"><div><div class="eyebrow">KAMEL JABALLAH / CREATIVE DESK</div><h2>استوديو صناعة الفيلم</h2><p>رتّب محتواك أولاً. هذه مساحة التحكم التي سنبني عليها حركة الفيلم السينمائية.</p></div><div class="studio-status"><span class="status-dot"></span> مساحة العمل جاهزة <b>LOCAL PROJECT</b></div></div>
  <div class="studio-workspace">
   <div class="studio-controls">
    <div class="media-library">
@@ -399,8 +399,9 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
     <div class="media-list" id="mediaList"><div class="media-empty">أضف صورك ومقاطعك من جهازك. يمكنك تغيير ترتيبها أو حذفها في أي وقت.</div></div>
     <div class="quality-row">
      <label>دقة التصدير<select id="filmResolution"><option value="1080" selected>Full HD · 1080p</option><option value="2160">4K · 2160p</option></select></label>
-     <label>جودة التسجيل<select id="filmBitrate"><option value="12000000">عالية جداً · 12 Mbps</option><option value="20000000" selected>احترافية · 20 Mbps</option><option value="35000000">قصوى · 35 Mbps</option></select></label>
+     <label>جودة التسجيل<select id="filmBitrate"><option value="12000000" selected>عالية · 12 Mbps</option><option value="20000000">احترافية · 20 Mbps</option><option value="35000000">قصوى · 35 Mbps</option></select></label>
     </div>
+    <p class="media-privacy-note">ملفاتك تبقى داخل المتصفح ولا تُرفع إلى الموقع. ستحتاج لإضافتها مجدداً بعد تحديث الصفحة. مقاطع الفيديو تُستخدم بصمت حالياً.</p>
    </div>
    <div class="studio-step"><span>01</span><div><b>الصور والمشاهد</b><small>اختر صورك من علامات ＋ الموجودة على الصور في الموقع.</small></div><span class="step-state">MEDIA</span></div>
    <div class="studio-media-note"><div class="media-icon">＋</div><div><b>إدارة الصور</b><p>استبدل الصور التجريبية بصور الاستوديو. كل صورة تحتفظ بمكانها في المشهد.</p><a href="#gallery">الذهاب إلى معرض الصور ↗</a></div></div>
@@ -430,11 +431,11 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
     <div class="preview-bottom"><span>MONASTIR · TUNISIA</span><span>01 — FILM</span></div>
    </div>
    <div class="preview-caption"><span>معاينة الهوية النصية</span><span>تتحدث تلقائياً مع التعديلات</span></div>
-   <div class="export-box"><div><b>تجهيز الفيلم النهائي</b><small>حركة الصور والنصوص + إخراج فيديو</small></div><div class="export-mark">MP4</div><div class="director-actions"><button id="previewFilm" type="button">▶ معاينة الفيلم السينمائي</button><button id="exportVideo" type="button">⬇ تصدير الفيديو</button></div><span id="exportStatus">ابدأ بالمعاينة؛ الصور ستدخل في حركة حلزونية ثم تتحول إلى مشاهد سينمائية.</span></div>
+   <div class="export-box"><div><b>تجهيز الفيلم النهائي</b><small>حركة الصور والنصوص + إخراج فيديو</small></div><div class="export-mark">MP4 / WEBM</div><div class="director-actions"><button id="previewFilm" type="button">▶ معاينة الفيلم السينمائي</button><button id="exportVideo" type="button">⬇ تصدير الفيديو</button></div><span id="exportStatus">ابدأ بالمعاينة؛ الصور ستدخل في حركة حلزونية ثم تتحول إلى مشاهد سينمائية.</span></div>
   </aside>
  </div>
  <p class="couple-names" id="coupleNamesDisplay">أسماء العروسين ستظهر هنا بالذهبي</p>
- <div class="film-stage" id="filmStage" aria-hidden="true"><div class="film-stage-inner"><canvas id="movieCanvas" width="1920" height="1080"></canvas><div class="film-stage-bar"><span id="filmStageStatus">KAMEL JABALLAH / CINEMATIC FILM</span><span class="film-stage-hint">عرض تجريبي للحركة — Esc للإغلاق</span><button id="closeFilm" type="button">إغلاق ×</button></div></div></div>
+ <div class="film-stage" id="filmStage" aria-hidden="true"><div class="film-stage-inner"><canvas id="movieCanvas" width="1920" height="1080"></canvas><div class="film-stage-bar"><span id="filmStageStatus">KAMEL JABALLAH / CINEMATIC FILM</span><span class="film-stage-hint">Esc لإغلاق المعاينة أو إلغاء التصدير</span><button id="closeFilm" type="button">إغلاق ×</button></div></div></div>
 </section>
 <section class="contact" id="contact">
 <div class="reveal"><div class="eyebrow">LET'S MAKE SOMETHING LAST</div><h2>Make it<br>memorable.</h2><p>هل لديك مناسبة قادمة أو تريد حجز جلسة تصوير؟ تواصل معنا لنرتب التفاصيل.</p></div>
@@ -496,8 +497,8 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
  const mediaItems=[];
  const mediaInput=document.getElementById('mediaUpload'),mediaList=document.getElementById('mediaList'),mediaCount=document.getElementById('mediaCount');
  function renderMediaLibrary(){
-  mediaList.innerHTML='';mediaCount.textContent=mediaItems.length+' عنصر في المشروع';
-  if(!mediaItems.length){mediaList.innerHTML='<div class="media-empty">أضف صورك ومقاطعك من جهازك. يمكنك تغيير ترتيبها أو حذفها في أي وقت.</div>';return;}
+  mediaList.replaceChildren();mediaCount.textContent=mediaItems.length+' عنصر في المشروع';
+  if(!mediaItems.length){const empty=document.createElement('div');empty.className='media-empty';empty.textContent='أضف صورك ومقاطعك من جهازك. يمكنك تغيير ترتيبها أو حذفها في أي وقت.';mediaList.append(empty);return;}
   mediaItems.forEach((item,index)=>{
    const card=document.createElement('div');card.className='media-card';
    const preview=item.type==='video'?document.createElement('video'):document.createElement('img');preview.src=item.url;
