@@ -301,6 +301,7 @@ main{position:relative;z-index:1}
     <label>اسم العريس<input id="groomName" placeholder="اسم العريس"></label>
    </div>
    <div class="studio-step"><span>04</span><div><b>إعدادات العرض</b><small>حدد إيقاع المشاهد قبل الإخراج.</small></div><span class="step-state">TIMING</span></div>
+<label class="duration-field">نمط الفيلم<select id="filmStyle"><option value="album">ألبوم صور فاخر</option><option value="cinema">سينمائي عريض</option><option value="grid">شبكة متعددة الصور</option><option value="slideshow">عرض صورة كاملة</option></select></label>
    <label class="duration-field">مدة المشهد<select id="slideDuration"><option value="3">3 ثوانٍ</option><option value="4" selected>4 ثوانٍ</option><option value="5">5 ثوانٍ</option><option value="6">6 ثوانٍ</option></select></label>
   </div>
   <aside class="studio-preview">
@@ -332,6 +333,26 @@ main{position:relative;z-index:1}
 <script>
 
 
+
+
+/* Studio panels and image edge cleanup */
+body.studio-app .studio-workspace{align-items:start}
+body.studio-app .studio-controls{display:block}
+.studio-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.studio-tabs button{border:1px solid #ffffff22;background:#151412;color:#bdb6a9;padding:11px 15px;cursor:pointer;font:inherit;font-size:13px}
+.studio-tabs button.active{background:#c6a77a;color:#14110c;border-color:#c6a77a}
+.studio-panel{background:#10100f;border:1px solid #ffffff16;padding:17px;margin-bottom:12px}
+.studio-panel[hidden]{display:none!important}
+.studio-panel .studio-step{margin-top:0}
+.studio-panel .edit-fields{margin-bottom:0}
+.studio-panel .duration-field{display:block;margin:12px 0}
+.studio-panel .duration-field select{width:100%;padding:12px;background:#1a1917;color:#fff;border:1px solid #ffffff25}
+.studio-panel-title{font-size:15px;color:#c6a77a;margin:0 0 14px}
+.media-library{margin-bottom:0}
+.media-card img,.media-card video{object-fit:contain;background:#24211c}
+body.studio-app .preview-screen{aspect-ratio:16/9;min-height:0;height:auto}
+body.studio-app .studio-preview{min-width:0}
+@media(max-width:900px){body.studio-app .studio-preview{position:static}}
 
 /* Full-screen creative studio workspace */
 body.studio-app{background:#090909}
@@ -379,6 +400,28 @@ body.studio-app .film-stage{z-index:1000}
   input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;const url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(img.dataset.oldObjectUrl||'');img.dataset.oldObjectUrl=url;};img.src=url;img.crossOrigin='';});
   slot.append(add,input);
  });
+ const controls=document.querySelector('.studio-controls');
+ const tabSpecs=[
+  {id:'media',label:'الوسائط',nodes:['.media-library','.studio-step:nth-of-type(2)','.studio-media-note']},
+  {id:'text',label:'النصوص',nodes:['.studio-step:nth-of-type(4)','.edit-fields:not(.couple-fields)']},
+  {id:'names',label:'الأسماء',nodes:['.studio-step:nth-of-type(6)','.couple-fields']},
+  {id:'motion',label:'الحركة',nodes:['.studio-step:nth-of-type(8)','.duration-field']}
+ ];
+ const tabBar=document.createElement('div');tabBar.className='studio-tabs';tabBar.setAttribute('role','tablist');controls.prepend(tabBar);
+ const panelMap={};
+ tabSpecs.forEach((spec,index)=>{
+  const panel=document.createElement('div');panel.className='studio-panel';panel.dataset.panel=spec.id;
+  const heading=document.createElement('h3');heading.className='studio-panel-title';heading.textContent=spec.label;panel.append(heading);
+  spec.nodes.forEach(selector=>{const node=controls.querySelector(selector);if(node)panel.append(node);});
+  controls.append(panel);panelMap[spec.id]=panel;
+  const button=document.createElement('button');button.type='button';button.textContent=spec.label;button.setAttribute('role','tab');button.addEventListener('click',()=>activateStudioTab(spec.id));tabBar.append(button);
+ });
+ function activateStudioTab(id){
+  Object.entries(panelMap).forEach(([key,panel])=>panel.hidden=key!==id);
+  [...tabBar.children].forEach((button,index)=>{const active=tabSpecs[index].id===id;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});
+ }
+ activateStudioTab('media');
+
  const mediaItems=[];
  const mediaInput=document.getElementById('mediaUpload'),mediaList=document.getElementById('mediaList'),mediaCount=document.getElementById('mediaCount');
  function renderMediaLibrary(){
@@ -446,13 +489,13 @@ body.studio-app .film-stage{z-index:1000}
  function drawPhotoFrame(im,x,y,w,h,angle=0,alpha=1){
   ctx.save();ctx.globalAlpha=alpha;ctx.translate(x+w/2,y+h/2);ctx.rotate(angle);
   ctx.shadowColor='#000b';ctx.shadowBlur=30;ctx.shadowOffsetY=12;ctx.fillStyle='#eee9df';ctx.fillRect(-w/2-10,-h/2-10,w+20,h+20);
-  ctx.shadowColor='transparent';roundedImage(im,-w/2,-h/2,w,h,2,'contain');
+  ctx.shadowColor='transparent';roundedImage(im,-w/2,-h/2,w,h,2,'cover');
   ctx.strokeStyle='#c6a77a';ctx.lineWidth=2;ctx.strokeRect(-w/2-10,-h/2-10,w+20,h+20);ctx.restore();
  }
  function drawFilm(t,imgs){
-  const intro=3600,per=duration(),perSpread=per*2,spreads=Math.max(1,Math.ceil(imgs.length/3)),total=intro+spreads*perSpread;
+  const intro=3600,per=duration(),style=document.getElementById('filmStyle').value,perScene=style==='grid'?4:style==='cinema'||style==='slideshow'?1:3,perSpread=per*2,spreads=Math.max(1,Math.ceil(imgs.length/perScene)),total=intro+spreads*perSpread;
   const gold='#c6a77a',paper='#eee9df',ink='#171511';
-  ctx.fillStyle='#080808';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#eee9df';ctx.fillRect(0,0,W,H);
   if(t<intro){
    const p=Math.min(1,t/intro),ease=1-Math.pow(1-p,3);
    // Airy spiral entrance: wide orbit, generous spacing, and restrained image scale.
@@ -464,32 +507,45 @@ body.studio-app .film-stage{z-index:1000}
     const w=260,h=330,scale=.42+ease*.42;
     ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(angle)*.07);ctx.globalAlpha=Math.min(1,p*2);
     ctx.shadowColor='#000';ctx.shadowBlur=22;ctx.fillStyle=paper;ctx.fillRect(-w*scale/2-7,-h*scale/2-7,w*scale+14,h*scale+14);
-    roundedImage(im,-w*scale/2,-h*scale/2,w*scale,h*scale,2,'contain');ctx.restore();
+    roundedImage(im,-w*scale/2,-h*scale/2,w*scale,h*scale,2,'cover');ctx.restore();
    });
    ctx.textAlign='center';ctx.direction='ltr';ctx.fillStyle=gold;ctx.font='18px sans-serif';ctx.fillText('KAMEL JABALLAH  /  STUDIO',W/2,H*.12);
    ctx.fillStyle='#f4efe6';ctx.font='italic 66px Georgia,serif';ctx.globalAlpha=Math.min(1,Math.max(0,(p-.35)*2));ctx.fillText('A story worth keeping',W/2,H*.88);ctx.globalAlpha=1;
   }else{
    const elapsed=t-intro,spreadIndex=Math.min(spreads-1,Math.floor(elapsed/perSpread)),local=(elapsed-spreadIndex*perSpread)/perSpread;
-   const first=spreadIndex*3,group=imgs.slice(first,first+3);
+   const style=document.getElementById('filmStyle').value;
+   const perScene=style==='grid'?4:style==='cinema'||style==='slideshow'?1:3;
+   const first=spreadIndex*perScene,group=imgs.slice(first,first+perScene);
    const transition=Math.min(1,local*4),settle=1-Math.pow(1-transition,3);
-   // Premium two-page album spread: one feature image and two supporting photographs.
-   ctx.fillStyle='#10100f';ctx.fillRect(0,0,W,H);
-   ctx.fillStyle=paper;ctx.fillRect(68,62,W-136,H-124);
-   ctx.fillStyle='#d9d0c0';ctx.fillRect(W/2-1,62,2,H-124);
-   ctx.fillStyle='#c6a77a';ctx.fillRect(112,112,5,H-224);
-   const leftX=160,topY=150,leftW=920,rightX=1130,rightW=610;
-   const shift=(1-settle)*95;
-   if(group[0])drawPhotoFrame(group[0],leftX-shift,topY,leftW,700,0,.98);
-   if(group[1])drawPhotoFrame(group[1],rightX+shift,topY,rightW,330,0,.98);
-   if(group[2])drawPhotoFrame(group[2],rightX+shift,topY+370,rightW,330,0,.98);
-   if(group.length===2){
-    ctx.fillStyle='#ded6c8';ctx.fillRect(rightX,topY+370,rightW,330);
-    ctx.fillStyle='#8e806d';ctx.textAlign='center';ctx.font='italic 26px Georgia,serif';ctx.fillText('A moment to remember',rightX+rightW/2,topY+540);
-   }
-   if(group.length===1){
-    // Give a single remaining image a calm centered gallery treatment rather than enlarging it to fill the screen.
-    ctx.fillStyle='#ded6c8';ctx.fillRect(rightX,topY+370,rightW,330);
-    ctx.fillStyle='#8e806d';ctx.textAlign='center';ctx.font='italic 26px Georgia,serif';ctx.fillText('The details matter',rightX+rightW/2,topY+540);
+   ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
+   if(style==='cinema'||style==='slideshow'){
+    const im=group[0];
+    if(im){
+     const zoom=1+Math.sin(local*Math.PI)*.035;
+     ctx.save();ctx.translate(W/2,H/2);ctx.scale(zoom,zoom);
+     roundedImage(im,-W/2,-H/2,W,H,0,'cover');ctx.restore();
+     const shade=ctx.createLinearGradient(0,H*.48,0,H);
+     shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.72)');
+     ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+    }
+    if(style==='cinema'){
+     ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle='#fff';ctx.font='italic 62px Georgia,serif';ctx.fillText((titleInput.value||'Every frame.').slice(0,35),110,H-160);
+     ctx.fillStyle=gold;ctx.font='22px sans-serif';ctx.fillText('KAMEL JABALLAH STUDIO',112,H-105);
+    }else{
+     ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='italic 54px Georgia,serif';ctx.fillText((titleInput.value||'Every frame.').slice(0,35),W/2,H-115);
+    }
+   }else if(style==='grid'){
+    const pad=64,gap=24,cellW=(W-pad*2-gap)/2,cellH=(H-pad*2-gap)/2;
+    group.forEach((im,i)=>{const x=pad+(i%2)*(cellW+gap),y=pad+Math.floor(i/2)*(cellH+gap);drawPhotoFrame(im,x,y,cellW,cellH,0,.99);});
+   }else{
+    // Spacious editorial photo-book layout.
+    ctx.fillStyle='#d9d0c0';ctx.fillRect(W/2-1,62,2,H-124);
+    ctx.fillStyle='#c6a77a';ctx.fillRect(112,112,5,H-224);
+    const leftX=160,topY=150,leftW=920,rightX=1130,rightW=610,shift=(1-settle)*95;
+    if(group[0])drawPhotoFrame(group[0],leftX-shift,topY,leftW,700,0,.98);
+    if(group[1])drawPhotoFrame(group[1],rightX+shift,topY,rightW,330,0,.98);
+    if(group[2])drawPhotoFrame(group[2],rightX+shift,topY+370,rightW,330,0,.98);
+    if(group.length<3){ctx.fillStyle='#ded6c8';ctx.fillRect(rightX,topY+370,rightW,330);ctx.fillStyle='#8e806d';ctx.textAlign='center';ctx.font='italic 26px Georgia,serif';ctx.fillText('A moment to remember',rightX+rightW/2,topY+540);}
    }
    const title=(titleInput.value||'Every frame. Every story.').trim();
    ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle=ink;ctx.font='italic 36px Georgia,serif';ctx.fillText(title.slice(0,45),160,930);
