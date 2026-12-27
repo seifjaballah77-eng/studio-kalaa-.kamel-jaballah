@@ -202,7 +202,119 @@ main{position:relative;z-index:1}
 .film-stage-hint{color:#888;font-size:10px}
 @media(max-width:600px){.film-stage{padding:10px}.film-stage-bar{flex-wrap:wrap}}
 </style>
-</head>
+<style id="studio-overhaul">\n/* Studio panels and image edge cleanup */
+body.studio-app .studio-workspace{align-items:start}
+body.studio-app .studio-controls{display:block}
+.studio-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.studio-tabs button{border:1px solid #ffffff22;background:#151412;color:#bdb6a9;padding:11px 15px;cursor:pointer;font:inherit;font-size:13px}
+.studio-tabs button.active{background:#c6a77a;color:#14110c;border-color:#c6a77a}
+.studio-panel{background:#10100f;border:1px solid #ffffff16;padding:17px;margin-bottom:12px}
+.studio-panel[hidden]{display:none!important}
+.studio-panel .studio-step{margin-top:0}
+.studio-panel .edit-fields{margin-bottom:0}
+.studio-panel .duration-field{display:block;margin:12px 0}
+.studio-panel .duration-field select{width:100%;padding:12px;background:#1a1917;color:#fff;border:1px solid #ffffff25}
+.studio-panel-title{font-size:15px;color:#c6a77a;margin:0 0 14px}
+.media-library{margin-bottom:0}
+.media-card img,.media-card video{object-fit:contain;background:#24211c}
+body.studio-app .preview-screen{aspect-ratio:16/9;min-height:0;height:auto}
+body.studio-app .studio-preview{min-width:0}
+@media(max-width:900px){body.studio-app .studio-preview{position:static}}
+
+/* Full-screen creative studio workspace */
+body.studio-app{background:#090909}
+body.studio-app .topbar,body.studio-app main>.hero,body.studio-app main>#work,body.studio-app main>.statement,body.studio-app main>#gallery,body.studio-app main>#contact,body.studio-app footer{display:none!important}
+body.studio-app main{padding-top:0}
+body.studio-app .customizer{min-height:100vh;padding:34px clamp(16px,3vw,48px) 70px;background:radial-gradient(ellipse at 85% 0%,#252016 0,transparent 38%),#090909}
+body.studio-app .studio-topline{max-width:1500px;margin:0 auto 24px}
+body.studio-app .studio-topline h2{font-size:clamp(34px,5vw,58px)}
+body.studio-app .studio-workspace{max-width:1500px;margin:auto;grid-template-columns:minmax(340px,.85fr) minmax(480px,1.15fr);gap:22px}
+.media-library{background:#111;border:1px solid #ffffff18;padding:20px;margin:0 0 20px}
+.media-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.media-library-head b{font-size:17px}.media-library-head small{color:#999}
+.media-add-btn{background:var(--gold);color:#100e0a;border:0;padding:12px 17px;cursor:pointer;font-weight:800}
+.media-add-btn input{display:none}
+.media-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.media-card{position:relative;min-width:0;background:#1c1b19;border:1px solid #ffffff1b;padding:6px}
+.media-card img,.media-card video{display:block;width:100%;height:105px;object-fit:cover;background:#080808}
+.media-card .media-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ddd;font-size:11px;padding:7px 2px 4px;direction:ltr}
+.media-tools{display:flex;gap:4px}.media-tools button{flex:1;border:1px solid #ffffff20;background:#292723;color:#eee;padding:5px 2px;cursor:pointer;font-size:12px}
+.media-tools button:hover{border-color:var(--gold);color:var(--gold)}
+.media-empty{grid-column:1/-1;color:#999;font-size:13px;padding:20px;text-align:center;border:1px dashed #ffffff25}
+.quality-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.quality-row label{font-size:12px;color:#aaa}.quality-row select{display:block;width:100%;margin-top:7px;padding:11px;background:#1a1917;color:#fff;border:1px solid #ffffff25}
+body.studio-app .studio-media-note{display:none}
+body.studio-app .studio-preview{position:sticky;top:16px;align-self:start}
+body.studio-app .preview-screen{min-height:clamp(300px,48vw,590px)}
+body.studio-app .export-box{margin-top:14px}
+body.studio-app .couple-names{max-width:1500px;margin:20px auto}
+body.studio-app .film-stage{z-index:1000}
+@media(max-width:900px){body.studio-app .studio-workspace{grid-template-columns:1fr}body.studio-app .studio-preview{position:relative;top:auto}.media-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.media-list{grid-template-columns:repeat(2,minmax(0,1fr))}}\n
+:root{--studio-bg:#0b0c0e;--studio-line:#ffffff16;--studio-gold:#c9aa78}
+body.studio-app{background:var(--studio-bg);color:#f5f2ed;min-height:100vh}
+body.studio-app .customizer{min-height:100vh;padding:30px clamp(14px,3.4vw,54px) 54px;background:radial-gradient(ellipse at 78% -8%,#342a1b66 0,transparent 38%),linear-gradient(145deg,#111214,#090a0c 70%)}
+body.studio-app .studio-topline{max-width:1540px;margin:0 auto 24px;padding:0 0 22px;border-bottom:1px solid var(--studio-line);display:flex;align-items:center;justify-content:space-between;gap:22px}
+body.studio-app .studio-topline h2{font-size:clamp(30px,4vw,50px);letter-spacing:-.04em;margin:9px 0 5px;color:#f5f0e7}
+body.studio-app .studio-topline p{font-size:13px;color:#a5a29c;margin:0;line-height:1.8}
+body.studio-app .studio-status{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid var(--studio-line);border-radius:999px;color:#d8d1c5;font-size:12px;white-space:nowrap;background:#ffffff06}
+body.studio-app .studio-status b{font:11px 'DM Sans';color:var(--studio-gold);padding-inline-start:9px;border-inline-start:1px solid var(--studio-line)}
+body.studio-app .studio-workspace{max-width:1540px;margin:auto;display:grid;grid-template-columns:minmax(330px,.88fr) minmax(440px,1.12fr);gap:20px;align-items:start}
+body.studio-app .studio-controls{min-width:0}
+.studio-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;margin:0 0 12px;border:1px solid var(--studio-line);border-radius:14px;background:#0c0d0f}
+.studio-tabs button{min-width:0;border:1px solid transparent;border-radius:10px;background:transparent;color:#bcb9b2;padding:12px 8px;cursor:pointer;font:700 13px 'Tajawal';transition:background .18s,color .18s}
+.studio-tabs button:hover{background:#ffffff09;color:#fff}
+.studio-tabs button.active{background:linear-gradient(135deg,#d8bd91,#b99561);color:#16130e;border-color:#e5cda5;box-shadow:0 4px 18px #0005}
+.studio-panel{background:linear-gradient(155deg,#17191c,#111214);border:1px solid var(--studio-line);border-radius:16px;padding:18px;margin:0 0 12px;box-shadow:0 12px 36px #0002}
+.studio-panel[hidden]{display:none!important}
+.studio-panel-title{font-size:16px;color:var(--studio-gold);margin:0 0 15px;padding-bottom:12px;border-bottom:1px solid var(--studio-line)}
+.studio-panel .studio-step{margin:0 0 13px;padding:12px;border-radius:10px;background:#ffffff05;border:1px solid #ffffff0b}
+.studio-panel .studio-step>span:first-child{color:var(--studio-gold)}
+.studio-panel .studio-step b{color:#f2eee7}.studio-panel .studio-step small{color:#98989a}
+.studio-panel .edit-fields{display:grid;grid-template-columns:1fr;gap:12px;margin:0}
+.studio-panel .edit-fields label,.studio-panel .duration-field,.quality-row label{display:block;color:#bcb9b2;font-size:12px;line-height:1.7}
+.studio-panel input,.studio-panel select,.quality-row select{width:100%;min-width:0;margin-top:6px;padding:12px 13px;border:1px solid #ffffff1c;border-radius:9px;background:#0c0d0f;color:#f5f1e9;font:13px 'Tajawal';outline:none}
+.studio-panel input:focus,.studio-panel select:focus,.quality-row select:focus{border-color:var(--studio-gold);box-shadow:0 0 0 3px #c9aa7818}
+.studio-panel .duration-field{margin:13px 0}.studio-panel .duration-field select{display:block}
+.media-library{background:transparent;border:0;padding:0;margin:0}
+.media-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.media-library-head b{font-size:16px;color:#f3eee5}.media-library-head small{color:#96979b;font-size:11px}
+.media-add-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #dec49a;border-radius:9px;background:linear-gradient(135deg,#d8bd91,#b99561);color:#17130d;padding:11px 14px;cursor:pointer;font-size:12px;font-weight:800;white-space:nowrap}
+.media-add-btn input{display:none}
+.media-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.media-card{min-width:0;overflow:hidden;background:#0b0c0e;border:1px solid #ffffff18;border-radius:11px;padding:6px}
+.media-card img,.media-card video{display:block;width:100%;height:112px;object-fit:cover;background:#08090a;border-radius:7px}
+.media-card .media-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d9d4cb;font-size:10px;padding:7px 2px 5px;direction:ltr}
+.media-tools{display:flex;gap:4px}.media-tools button{flex:1;min-height:30px;border:1px solid #ffffff16;border-radius:6px;background:#1b1d20;color:#ddd;padding:4px;cursor:pointer;font-size:12px}
+.media-tools button:hover:not(:disabled){border-color:var(--studio-gold);color:var(--studio-gold)}.media-tools button:disabled{opacity:.3;cursor:not-allowed}
+.media-empty{grid-column:1/-1;color:#9b9b9d;font-size:12px;line-height:1.8;padding:26px 15px;text-align:center;border:1px dashed #ffffff2a;border-radius:10px;background:#ffffff03}
+.quality-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--studio-line)}
+.quality-row label{font-size:11px}.quality-row select{display:block;padding:10px}
+body.studio-app .studio-media-note{display:none}
+body.studio-app .studio-preview{position:sticky;top:16px;align-self:start;min-width:0;background:#121316;border:1px solid var(--studio-line);border-radius:17px;padding:14px;box-shadow:0 20px 55px #0004}
+body.studio-app .preview-top{padding:2px 3px 12px;color:#bdb7ad;font:10px 'DM Sans';letter-spacing:.16em}
+body.studio-app .preview-screen{aspect-ratio:16/9;width:100%;height:auto;min-height:0;border:1px solid #c9aa7845;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#4d3c27,#171719 72%);box-shadow:inset 0 0 55px #0008}
+body.studio-app .preview-title{font-size:clamp(25px,3.5vw,48px);line-height:1.06}
+body.studio-app .preview-desc{max-width:80%;font-size:clamp(10px,1.1vw,13px)}
+body.studio-app .preview-couple{font-size:clamp(13px,1.4vw,17px)}
+body.studio-app .preview-caption{display:flex;justify-content:space-between;gap:10px;padding:10px 2px 3px;color:#8f8d89;font-size:10px}
+body.studio-app .export-box{margin-top:12px;padding:15px;border-radius:12px;background:#0c0d0f;border:1px solid var(--studio-line)}
+body.studio-app .export-box>div:first-child b{font-size:14px;color:#f2eee8}
+body.studio-app .export-box small{display:block;color:#999;margin-top:4px;font-size:11px}
+body.studio-app .export-mark{border:1px solid #c9aa7866;color:var(--studio-gold);border-radius:7px;padding:7px 10px;font:700 11px 'DM Sans'}
+.director-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.director-actions button{min-height:44px;border:1px solid var(--studio-gold);border-radius:8px;background:#17191c;color:#e6d5b7;padding:10px;cursor:pointer;font:700 12px 'Tajawal'}
+.director-actions button:first-child{background:#211e18}
+.director-actions button:last-child{background:linear-gradient(135deg,#d8bd91,#b99561);color:#17130d;border-color:#e2c99e}
+.director-actions button:disabled{opacity:.48;cursor:wait}
+#exportStatus{display:block;margin-top:11px;color:#aaa;font-size:11px;line-height:1.8;min-height:22px}
+body.studio-app .couple-names{max-width:1540px;margin:14px auto;color:var(--studio-gold)}
+body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
+.film-stage-inner{width:min(1180px,100%)}.film-stage canvas{max-height:78vh;object-fit:contain;border-radius:8px}.film-stage-bar button{border-radius:7px}
+@media(max-width:1000px){body.studio-app .studio-workspace{grid-template-columns:minmax(0,1fr)}body.studio-app .studio-preview{position:relative;top:auto;order:-1}body.studio-app .studio-controls{order:1}body.studio-app .studio-topline{align-items:flex-start}}
+@media(max-width:560px){body.studio-app .customizer{padding:20px 12px 36px}body.studio-app .studio-topline{display:block}body.studio-app .studio-status{display:inline-flex;margin-top:14px}.studio-panel{padding:13px}.studio-tabs button{font-size:12px;padding:11px 4px}.media-list{grid-template-columns:repeat(2,minmax(0,1fr))}.media-card img,.media-card video{height:100px}.quality-row{grid-template-columns:1fr}.director-actions{grid-template-columns:1fr}body.studio-app .preview-title{font-size:clamp(24px,7vw,38px)}body.studio-app .preview-desc{font-size:10px}}
+@media(prefers-reduced-motion:reduce){body.studio-app *,body.studio-app *:before,body.studio-app *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+\n</style>\n</head>
 <body>
 <header class="topbar">
 <a class="brand" href="#">KAMEL JABALLAH <span style="color:var(--gold)">/ STUDIO</span></a>
@@ -335,56 +447,6 @@ main{position:relative;z-index:1}
 
 
 
-/* Studio panels and image edge cleanup */
-body.studio-app .studio-workspace{align-items:start}
-body.studio-app .studio-controls{display:block}
-.studio-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
-.studio-tabs button{border:1px solid #ffffff22;background:#151412;color:#bdb6a9;padding:11px 15px;cursor:pointer;font:inherit;font-size:13px}
-.studio-tabs button.active{background:#c6a77a;color:#14110c;border-color:#c6a77a}
-.studio-panel{background:#10100f;border:1px solid #ffffff16;padding:17px;margin-bottom:12px}
-.studio-panel[hidden]{display:none!important}
-.studio-panel .studio-step{margin-top:0}
-.studio-panel .edit-fields{margin-bottom:0}
-.studio-panel .duration-field{display:block;margin:12px 0}
-.studio-panel .duration-field select{width:100%;padding:12px;background:#1a1917;color:#fff;border:1px solid #ffffff25}
-.studio-panel-title{font-size:15px;color:#c6a77a;margin:0 0 14px}
-.media-library{margin-bottom:0}
-.media-card img,.media-card video{object-fit:contain;background:#24211c}
-body.studio-app .preview-screen{aspect-ratio:16/9;min-height:0;height:auto}
-body.studio-app .studio-preview{min-width:0}
-@media(max-width:900px){body.studio-app .studio-preview{position:static}}
-
-/* Full-screen creative studio workspace */
-body.studio-app{background:#090909}
-body.studio-app .topbar,body.studio-app main>.hero,body.studio-app main>#work,body.studio-app main>.statement,body.studio-app main>#gallery,body.studio-app main>#contact,body.studio-app footer{display:none!important}
-body.studio-app main{padding-top:0}
-body.studio-app .customizer{min-height:100vh;padding:34px clamp(16px,3vw,48px) 70px;background:radial-gradient(ellipse at 85% 0%,#252016 0,transparent 38%),#090909}
-body.studio-app .studio-topline{max-width:1500px;margin:0 auto 24px}
-body.studio-app .studio-topline h2{font-size:clamp(34px,5vw,58px)}
-body.studio-app .studio-workspace{max-width:1500px;margin:auto;grid-template-columns:minmax(340px,.85fr) minmax(480px,1.15fr);gap:22px}
-.media-library{background:#111;border:1px solid #ffffff18;padding:20px;margin:0 0 20px}
-.media-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.media-library-head b{font-size:17px}.media-library-head small{color:#999}
-.media-add-btn{background:var(--gold);color:#100e0a;border:0;padding:12px 17px;cursor:pointer;font-weight:800}
-.media-add-btn input{display:none}
-.media-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.media-card{position:relative;min-width:0;background:#1c1b19;border:1px solid #ffffff1b;padding:6px}
-.media-card img,.media-card video{display:block;width:100%;height:105px;object-fit:cover;background:#080808}
-.media-card .media-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ddd;font-size:11px;padding:7px 2px 4px;direction:ltr}
-.media-tools{display:flex;gap:4px}.media-tools button{flex:1;border:1px solid #ffffff20;background:#292723;color:#eee;padding:5px 2px;cursor:pointer;font-size:12px}
-.media-tools button:hover{border-color:var(--gold);color:var(--gold)}
-.media-empty{grid-column:1/-1;color:#999;font-size:13px;padding:20px;text-align:center;border:1px dashed #ffffff25}
-.quality-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.quality-row label{font-size:12px;color:#aaa}.quality-row select{display:block;width:100%;margin-top:7px;padding:11px;background:#1a1917;color:#fff;border:1px solid #ffffff25}
-body.studio-app .studio-media-note{display:none}
-body.studio-app .studio-preview{position:sticky;top:16px;align-self:start}
-body.studio-app .preview-screen{min-height:clamp(300px,48vw,590px)}
-body.studio-app .export-box{margin-top:14px}
-body.studio-app .couple-names{max-width:1500px;margin:20px auto}
-body.studio-app .film-stage{z-index:1000}
-@media(max-width:900px){body.studio-app .studio-workspace{grid-template-columns:1fr}body.studio-app .studio-preview{position:relative;top:auto}.media-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:480px){.media-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
 /* Photo upload controls + live text customization + cinematic video export */
 (function(){
  const photoNodes=[...document.querySelectorAll('main img, .scroll-photo-orbit img, .photo-orbit img')].filter(im=>!['capturedPhoto'].includes(im.id));
@@ -438,43 +500,46 @@ body.studio-app .film-stage{z-index:1000}
    if(item.type==='video'){preview.muted=true;preview.playsInline=true;preview.preload='metadata';}
    const name=document.createElement('span');name.className='media-name';name.textContent=(index+1)+'. '+item.name;
    const tools=document.createElement('div');tools.className='media-tools';
-   [['↑',-1],['↓',1],['×',0]].forEach(([label,move])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=move===0?'حذف':move<0?'تقديم':'تأخير';b.addEventListener('click',()=>{if(move===0){URL.revokeObjectURL(item.url);mediaItems.splice(index,1);}else{const next=index+move;if(next<0||next>=mediaItems.length)return;[mediaItems[index],mediaItems[next]]=[mediaItems[next],mediaItems[index]];}renderMediaLibrary();});tools.append(b);});
+   [['↑',-1],['↓',1],['×',0]].forEach(([label,move])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=move===0?'حذف':move<0?'تقديم':'تأخير';b.setAttribute('aria-label',b.title+' '+item.name);b.disabled=move<0?index===0:move>0?index===mediaItems.length-1:false;b.addEventListener('click',()=>{if(move===0){if(item.element&&item.type==='video'){try{item.element.pause();item.element.removeAttribute('src');item.element.load();}catch(e){}}URL.revokeObjectURL(item.url);mediaItems.splice(index,1);}else{const next=index+move;if(next<0||next>=mediaItems.length)return;[mediaItems[index],mediaItems[next]]=[mediaItems[next],mediaItems[index]];}renderMediaLibrary();});tools.append(b);});
    card.append(preview,name,tools);mediaList.append(card);
   });
  }
- mediaInput.addEventListener('change',()=>{[...(mediaInput.files||[])].forEach(file=>{if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))return;mediaItems.push({file,url:URL.createObjectURL(file),name:file.name,type:file.type.startsWith('video/')?'video':'image',element:null});});renderMediaLibrary();mediaInput.value='';});
+ mediaInput.addEventListener('change',()=>{[...(mediaInput.files||[])].forEach(file=>{if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))return;if(!file.size)return;mediaItems.push({file,url:URL.createObjectURL(file),name:file.name,type:file.type.startsWith('video/')?'video':'image',element:null});});renderMediaLibrary();mediaInput.value='';});
  function prepareMedia(){
-  return Promise.all(mediaItems.map(item=>new Promise(resolve=>{
-   if(item.element){resolve(item);return;}
-   const el=item.type==='video'?document.createElement('video'):new Image();
-   if(item.type==='video'){el.muted=true;el.loop=true;el.playsInline=true;el.preload='auto';el.src=item.url;const ready=()=>{item.element=el;el.play().catch(()=>{});resolve(item);};el.onloadeddata=ready;el.onerror=()=>resolve(null);if(el.readyState>=2)ready();}
-   else{el.onload=()=>{item.element=el;resolve(item);};el.onerror=()=>resolve(null);el.src=item.url;}
-  }))).then(items=>items.filter(Boolean));
+  const snapshot=mediaItems.slice();
+  return Promise.all(snapshot.map(item=>new Promise(resolve=>{
+   if(item.element&&((item.type==='image'&&item.element.complete&&item.element.naturalWidth)||(item.type==='video'&&item.element.readyState>=2))){resolve(item);return;}
+   const el=item.type==='video'?document.createElement('video'):new Image();let settled=false;
+   const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);if(ok){item.element=el;if(item.type==='video')el.play().catch(()=>{});resolve(item);}else resolve(null);};
+   const timer=setTimeout(()=>finish(false),20000);
+   if(item.type==='video'){el.muted=true;el.defaultMuted=true;el.loop=true;el.playsInline=true;el.preload='auto';el.addEventListener('loadeddata',()=>finish(true),{once:true});el.addEventListener('error',()=>finish(false),{once:true});el.src=item.url;el.load();if(el.readyState>=2)finish(true);}
+   else{el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src=item.url;}
+  }))).then(items=>items.filter(item=>item&&mediaItems.includes(item)));
  }
  const titleInput=document.getElementById('editTitle'),descInput=document.getElementById('editDescription'),galleryInput=document.getElementById('editGallery'),quoteInput=document.getElementById('editQuote');
  const bride=document.getElementById('brideName'),groom=document.getElementById('groomName');
  const names=document.getElementById('coupleNamesDisplay'),galleryNames=document.getElementById('galleryCoupleNames');
  function updateText(){
-  const title=(titleInput.value||'Every frame. Every story.').trim();
-  const h=document.querySelector('.hero h1');if(h){const parts=title.split(/\s*\.\s*/).filter(Boolean);h.innerHTML=parts.length>1?'<span>'+parts[0]+'.</span><span>'+parts.slice(1).join('. ')+'.</span>':'<span>'+title+'</span>';}
+  const title=(titleInput.value||'Every frame. Every story.').trim(),parts=title.split(/\s*\.\s*/).filter(Boolean);
+  const h=document.querySelector('.hero h1');
+  if(h){h.replaceChildren();(parts.length?parts:[title]).forEach((part,index)=>{const span=document.createElement('span');span.textContent=part+(parts.length>1&&index<parts.length-1?'.':'');h.append(span);});}
   const p=document.querySelector('.hero-copy p');if(p&&descInput.value)p.textContent=descInput.value;
   const gp=document.querySelector('#gallery .section-intro');if(gp&&galleryInput.value)gp.textContent=galleryInput.value;
-  const quote=document.querySelector('.statement p');if(quote&&quoteInput.value){const q=quoteInput.value.split(/\\s+(?=It is a feeling)/);quote.textContent='“'+quoteInput.value+'”';}
+  const quote=document.querySelector('.statement p');if(quote&&quoteInput.value)quote.textContent='“'+quoteInput.value+'”';
   const a=bride.value.trim(),b=groom.value.trim();
   names.textContent=a||b?(a+'  ♥  '+b):'أسماء العروسين ستظهر هنا بالذهبي';
- const previewTitle=document.getElementById('livePreviewTitle'),previewDesc=document.getElementById('livePreviewDesc'),previewCouple=document.getElementById('livePreviewCouple');
- if(previewTitle)previewTitle.innerHTML=title.replace(/\\.\\s*/g,'.<br>');
- if(previewDesc)previewDesc.textContent=descInput.value;
- if(previewCouple)previewCouple.textContent=(a||b)?(a+'  ♥  '+b):'أسماء العروسين';
-
+  const previewTitle=document.getElementById('livePreviewTitle'),previewDesc=document.getElementById('livePreviewDesc'),previewCouple=document.getElementById('livePreviewCouple');
+  if(previewTitle){previewTitle.replaceChildren();const titleParts=title.split(/\n|\.\s*/).filter(Boolean);titleParts.forEach((part,index)=>{if(index)previewTitle.append(document.createElement('br'));previewTitle.append(document.createTextNode(part));});}
+  if(previewDesc)previewDesc.textContent=descInput.value;
+  if(previewCouple)previewCouple.textContent=(a||b)?(a+'  ♥  '+b):'أسماء العروسين';
   galleryNames.textContent=a||b?(a+'  ♥  '+b):'أسماء العروسين بالذهبي';
  }
- [titleInput,descInput,galleryInput,quoteInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));
+ [titleInput,descInput,galleryInput,quoteInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));\n  updateText();
 
  const exportBtn=document.getElementById('exportVideo'),previewBtn=document.getElementById('previewFilm'),status=document.getElementById('exportStatus'),canvas=document.getElementById('movieCanvas'),ctx=canvas.getContext('2d'),stage=document.getElementById('filmStage'),closeFilm=document.getElementById('closeFilm'),stageStatus=document.getElementById('filmStageStatus');
  let W=canvas.width,H=canvas.height;
  document.body.classList.add("studio-app");
- let filmRAF=0,filmStarted=0,filmMode='preview',filmRecorder=null,filmStream=null,filmChunks=[];
+ let filmRAF=0,filmStarted=0,filmMode='preview',filmRecorder=null,filmStream=null,filmChunks=[],filmCancel=false,filmBusy=false;\n  function setFilmBusy(busy){filmBusy=busy;previewBtn.disabled=busy;exportBtn.disabled=busy;}
  const duration=()=>Math.max(3,Number(document.getElementById('slideDuration').value)||4)*1000;
 
  function roundedImage(im,x,y,w,h,r=8,mode='cover'){
@@ -617,47 +682,78 @@ body.studio-app .film-stage{z-index:1000}
   }
   return total;
  }
- function getFilmImages(){return mediaItems.map(x=>x.element).filter(Boolean);}
- function stopFilm(){
-  cancelAnimationFrame(filmRAF);filmRAF=0;
-  if(filmRecorder&&filmRecorder.state!=='inactive')filmRecorder.stop();
-  else if(filmStream){filmStream.getTracks().forEach(track=>track.stop());filmStream=null;}
-  filmRecorder=null;stage.classList.remove('open');stage.setAttribute('aria-hidden','true');
+ function releaseFilmResources(){
+  if(filmStream){filmStream.getTracks().forEach(track=>{try{track.stop();}catch(e){}});}
+  filmStream=null;filmRecorder=null;filmChunks=[];
+ }
+ function stopFilm(cancelled=true){
+  if(filmRAF){cancelAnimationFrame(filmRAF);filmRAF=0;}
+  if(filmRecorder&&filmRecorder.state!=='inactive'){filmCancel=cancelled;try{filmRecorder.stop();}catch(e){releaseFilmResources();setFilmBusy(false);}}
+  else{releaseFilmResources();setFilmBusy(false);}
+  stage.classList.remove('open');stage.setAttribute('aria-hidden','true');
  }
  function startFilm(mode){
-  prepareMedia().then(items=>{const imgs=items.map(item=>item.element).filter(Boolean);if(!imgs.length){status.textContent='أضف صورة أو فيديو واحداً على الأقل من مكتبة الوسائط.';return;}
-  stopFilm();const resolution=Number(document.getElementById('filmResolution').value)||1080;W=resolution===2160?3840:1920;H=resolution===2160?2160:1080;canvas.width=W;canvas.height=H;
-  filmMode=mode;stage.classList.add('open');stage.setAttribute('aria-hidden','false');filmStarted=performance.now();stageStatus.textContent=mode==='export'?'RECORDING HIGH QUALITY FILM':'CINEMATIC PREVIEW';
-  if(mode==='export'){
-   if(!canvas.captureStream||!window.MediaRecorder){stage.classList.remove('open');status.textContent='تسجيل الفيديو غير مدعوم في هذا المتصفح.';return;}
-   const mp4=['video/mp4;codecs=avc1.42E01E','video/mp4'],webm=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
-   const mime=mp4.find(x=>MediaRecorder.isTypeSupported(x))||webm.find(x=>MediaRecorder.isTypeSupported(x));
-   if(!mime){stage.classList.remove('open');status.textContent='لا يوجد ترميز فيديو مدعوم في هذا المتصفح.';return;}
-   filmStream=canvas.captureStream(30);filmChunks=[];
-   try{filmRecorder=new MediaRecorder(filmStream,{mimeType:mime,videoBitsPerSecond:Number(document.getElementById("filmBitrate").value)||20000000});}
-   catch(e){stage.classList.remove('open');status.textContent='تعذر بدء تسجيل الفيديو.';return;}
-   filmRecorder.ondataavailable=e=>{if(e.data&&e.data.size)filmChunks.push(e.data);};
-   filmRecorder.onstop=()=>{
-    const ext=mime.indexOf('mp4')>=0?'mp4':'webm',blob=new Blob(filmChunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='Kamel-Jaballah-Cinematic-Film.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-    if(filmStream)filmStream.getTracks().forEach(track=>track.stop());filmStream=null;filmRecorder=null;exportBtn.disabled=false;
-    status.textContent=ext==='mp4'?'اكتمل تصدير الفيلم السينمائي MP4.':'تم تصدير الفيلم بصيغة WebM؛ هذا المتصفح لا يتيح MP4.';
-   };
-   filmRecorder.start();exportBtn.disabled=true;status.textContent='يُسجّل الفيلم الآن... اترك الصفحة مفتوحة حتى ينتهي.';
-  }else status.textContent='المعاينة تعمل الآن؛ شاهد دخول الصور الحلزوني وحركة المشاهد.';
-  function frame(now){
-   const elapsed=now-filmStarted,all=drawFilm(elapsed,imgs);
-   if(elapsed<all)filmRAF=requestAnimationFrame(frame);
-   else if(filmMode==='export'){if(filmRecorder&&filmRecorder.state!=='inactive')filmRecorder.stop();}
-   else{stageStatus.textContent='انتهت المعاينة — يمكنك تشغيلها مرة أخرى.';status.textContent='انتهت معاينة الفيلم. يمكنك تعديل النصوص والصور ثم إعادة التشغيل.';}
-  }
-  filmRAF=requestAnimationFrame(frame);
-  }).catch(err=>{console.error(err);stage.classList.remove('open');status.textContent='تعذر تجهيز الصور أو الفيديو. جرّب حذف الملف الذي لا يفتح ثم إضافته من جديد.';});
+  if(filmBusy)return;
+  stopFilm(true);setFilmBusy(true);status.textContent='جارٍ تجهيز الوسائط...';
+  prepareMedia().then(items=>{
+   const imgs=items.map(item=>item.element).filter(Boolean);
+   if(!imgs.length)throw new Error('أضف صورة أو فيديو واحداً على الأقل من مكتبة الوسائط.');
+   const resolution=Number(document.getElementById('filmResolution').value)||1080;
+   W=resolution===2160?3840:1920;H=resolution===2160?2160:1080;
+   canvas.width=W;canvas.height=H;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+   let recorderMime='';
+   if(mode==='export'){
+    if(!canvas.captureStream||typeof window.MediaRecorder==='undefined')throw new Error('التصدير غير مدعوم في هذا المتصفح. جرّب متصفحاً أحدث يدعم MediaRecorder.');
+    const supported=typeof MediaRecorder.isTypeSupported==='function';
+    const candidates=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+    recorderMime=supported?(candidates.find(type=>MediaRecorder.isTypeSupported(type))||''):'';
+    if(supported&&!recorderMime)throw new Error('لا يوجد ترميز فيديو متاح في هذا المتصفح.');
+    filmStream=canvas.captureStream(30);filmChunks=[];filmCancel=false;
+    const bitrate=Number(document.getElementById('filmBitrate').value)||12000000;
+    try{filmRecorder=new MediaRecorder(filmStream,recorderMime?{mimeType:recorderMime,videoBitsPerSecond:bitrate}:{videoBitsPerSecond:bitrate});}
+    catch(error){try{filmRecorder=new MediaRecorder(filmStream);}catch(fallbackError){releaseFilmResources();throw new Error('تعذر تشغيل مسجل الفيديو في هذا المتصفح.');}}
+    recorderMime=filmRecorder.mimeType||recorderMime||'video/webm';
+    filmRecorder.ondataavailable=event=>{if(event.data&&event.data.size)filmChunks.push(event.data);};
+    filmRecorder.onerror=()=>{status.textContent='حدث خطأ أثناء تسجيل الفيديو.';filmCancel=true;};
+    filmRecorder.onstop=()=>{
+     const wasCancelled=filmCancel,blob=new Blob(filmChunks,{type:recorderMime});
+     if(!wasCancelled&&blob.size){
+      const ext=recorderMime.indexOf('mp4')>=0?'mp4':'webm',url=URL.createObjectURL(blob),link=document.createElement('a');
+      link.href=url;link.download='Kamel-Jaballah-Cinematic-Film.'+ext;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      status.textContent=ext==='mp4'?'اكتمل التصدير بصيغة MP4.':'اكتمل التصدير بصيغة WebM؛ صيغة MP4 غير متاحة في هذا المتصفح.';
+      stageStatus.textContent='اكتمل تصدير الفيلم بنجاح';
+     }else if(wasCancelled)status.textContent='تم إلغاء التصدير.';
+     else status.textContent='لم ينتج التسجيل ملفاً صالحاً. خفّض الدقة أو جرّب متصفحاً آخر.';
+     releaseFilmResources();setFilmBusy(false);
+    };
+    filmRecorder.start(1000);status.textContent='يُسجّل الفيلم الآن. اترك الصفحة مفتوحة حتى يكتمل.';
+   }else{filmCancel=false;status.textContent='المعاينة تعمل الآن.';}
+   filmMode=mode;stage.classList.add('open');stage.setAttribute('aria-hidden','false');
+   filmStarted=performance.now();stageStatus.textContent=mode==='export'?'RECORDING FILM':'CINEMATIC PREVIEW';
+   function frame(now){
+    const elapsed=now-filmStarted;
+    try{
+     const all=drawFilm(elapsed,imgs);
+     if(elapsed<all)filmRAF=requestAnimationFrame(frame);
+     else if(filmMode==='export'){filmRAF=0;stageStatus.textContent='FINISHING EXPORT';if(filmRecorder&&filmRecorder.state!=='inactive')filmRecorder.stop();}
+     else{filmRAF=0;stageStatus.textContent='انتهت المعاينة';status.textContent='اكتملت المعاينة. يمكنك تعديل المشروع ثم تشغيلها مجدداً.';setFilmBusy(false);}
+    }catch(error){
+     console.error(error);filmRAF=0;status.textContent='توقف عرض الفيلم بسبب ملف وسائط غير صالح. جرّب حذف آخر ملف أضفته.';
+     if(filmMode==='export'&&filmRecorder&&filmRecorder.state!=='inactive'){filmCancel=true;filmRecorder.stop();}
+     else{stageStatus.textContent='تعذر عرض الفيلم';setFilmBusy(false);}
+    }
+   }
+   filmRAF=requestAnimationFrame(frame);
+  }).catch(error=>{
+   console.error(error);releaseFilmResources();stage.classList.remove('open');stage.setAttribute('aria-hidden','true');
+   status.textContent=error&&error.message?error.message:'تعذر تجهيز الوسائط. تحقق من الملفات ثم حاول مجدداً.';
+   setFilmBusy(false);
+  });
  }
  previewBtn.addEventListener('click',()=>startFilm('preview'));
  exportBtn.addEventListener('click',()=>startFilm('export'));
- closeFilm.addEventListener('click',stopFilm);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('open'))stopFilm();});
+ closeFilm.addEventListener('click',()=>stopFilm(true));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('open'))stopFilm(true);});
 
 })();
 
@@ -689,7 +785,7 @@ function captureRealPhoto(){
  const url=photoCanvas.toDataURL('image/png');document.getElementById('capturedPhoto').src=url;document.getElementById('downloadPhoto').href=url;
  capturePreview.hidden=false;camStatus.textContent='● PHOTO CAPTURED';
 }
-powerButton.addEventListener('click',startLiveCamera);
+window.addEventListener('beforeunload',()=>{if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());mediaItems.forEach(item=>{try{URL.revokeObjectURL(item.url);}catch(e){}});});\npowerButton.addEventListener('click',startLiveCamera);
 document.getElementById('startCamera').addEventListener('click',startLiveCamera);
 document.getElementById('shutterButton').addEventListener('click',captureRealPhoto);
 document.getElementById('takePhoto').addEventListener('click',captureRealPhoto);
