@@ -78,6 +78,25 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 .capture-preview button{position:absolute;left:5px;top:5px;border:0;border-radius:50%;width:24px;height:24px;background:#000b;color:white;cursor:pointer}
 @media(max-width:800px){.cam-monitor{width:25%;height:24%;right:5%;top:19%}.camera-actions{right:6%;bottom:-1%;gap:5px}.camera-actions button{font-size:10px;padding:7px 9px}.capture-preview{right:2%;bottom:11%;width:150px}.power-button{left:-10%}}
 
+
+/* Text stays clear above the hero photos */
+.hero-copy{z-index:9;max-width:540px;padding:24px 28px 26px;background:linear-gradient(90deg,#080808f2 0%,#080808dc 72%,#08080800 100%);border-right:2px solid #c6a77a55;text-shadow:0 2px 12px #000}
+.photo-orbit{z-index:3;left:2%;right:-16%;top:30%;height:300px;opacity:.78}
+.photo-orbit img{width:clamp(155px,18vw,245px);height:clamp(205px,24vw,305px)}
+/* A vertical photo trail travels with the visitor while scrolling */
+.scroll-photo-trail{position:fixed;z-index:1;top:17vh;right:2vw;width:150px;display:flex;flex-direction:column;gap:22px;pointer-events:none;will-change:transform;opacity:.78}
+.scroll-photo-trail img{width:100%;height:185px;object-fit:cover;border:1px solid #c6a77a99;padding:4px;background:#101010;box-shadow:0 12px 35px #000b;transform:rotate(3deg)}
+.scroll-photo-trail img:nth-child(even){transform:rotate(-4deg) translateX(-12px)}
+.section,.statement,.contact{position:relative}
+.section>* ,.statement>* ,.contact>*{position:relative;z-index:2}
+@media(max-width:800px){
+ .hero-copy{z-index:9;left:5vw;right:5vw;bottom:8%;padding:16px 18px;background:linear-gradient(90deg,#080808ed,#080808c9 78%,#08080855);max-width:none}
+ .photo-orbit{top:27%;height:190px;opacity:.58}
+ .photo-orbit img{width:clamp(125px,32vw,175px);height:clamp(165px,42vw,225px)}
+ .scroll-photo-trail{right:1vw;top:18vh;width:66px;gap:14px;opacity:.42}
+ .scroll-photo-trail img{height:88px;padding:2px}
+}
+
 </style>
 </head>
 <body>
@@ -86,6 +105,17 @@ footer{padding:25px var(--pad);border-top:1px solid var(--line);display:flex;jus
 <nav class="nav"><a href="#work">WORK</a><a href="#gallery">GALLERY</a><a href="#contact">CONTACT</a></nav>
 <a class="nav-cta" href="#contact">BOOK A SESSION ↗</a>
 </header>
+<div class="scroll-photo-trail" id="scrollPhotoTrail" aria-hidden="true">
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=420&auto=format&fit=crop&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=420&auto=format&fit=crop&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=420&auto=format&fit=crop&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=420&auto=format&fit=crop&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=420&auto=format&fit=crop&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=420&auto=format&fit=crop&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=420&auto=format&fit=crop&q=80" alt="">
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=420&auto=format&fit=crop&q=80" alt="">
+</div>
+
 <main>
 <section class="hero" id="top">
 <div class="grid-floor"></div>
@@ -199,6 +229,19 @@ const camera=document.getElementById('camera');
 let ticking=false;
 function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=window.scrollY;camera.style.setProperty('--cam-y',Math.min(y*.22,150)+'px');camera.style.setProperty('--cam-r',Math.min(y*.018,10)+'deg');ticking=false;});}
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// Move the additional photo strip in sync with page scrolling.
+const scrollPhotoTrail=document.getElementById('scrollPhotoTrail');
+let photoTrailTick=false;
+window.addEventListener('scroll',()=>{
+ if(photoTrailTick)return;
+ photoTrailTick=true;
+ requestAnimationFrame(()=>{
+  if(scrollPhotoTrail)scrollPhotoTrail.style.transform='translateY('+(-window.scrollY*.24)+'px)';
+  photoTrailTick=false;
+ });
+},{passive:true});
+
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
