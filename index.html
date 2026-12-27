@@ -216,12 +216,13 @@ main{position:relative;z-index:1}
  <div class="customizer-head"><div><div class="eyebrow">YOUR CREATIVE STUDIO</div><h2>اصنع فيلمك الخاص</h2><p>أضف صورك من علامات ＋، وعدّل النصوص وأسماء العروسين، ثم صدّر العرض كفيديو.</p></div><div class="export-mark">MP4<br><span>VIDEO STUDIO</span></div></div>
  <div class="edit-fields">
   <label>العنوان الرئيسي<input id="editTitle" value="Every frame. Every story."></label>
-  <label>الوصف<input id="editDescription" value="نحوّل اللحظات العابرة إلى صور تبقى معك."></label>
+  <label>الوصف الرئيسي<input id="editDescription" value="نحوّل اللحظات العابرة إلى صور تبقى معك."></label>
+  <label>وصف معرض الصور<input id="editGallery" value="مجموعة مختارة من اللحظات والوجوه والتفاصيل."></label>
+  <label>العبارة السينمائية<input id="editQuote" value="A photograph is more than an image. It is a feeling you can return to."></label>
   <label>اسم العروس<input id="brideName" placeholder="اسم العروس"></label>
   <label>اسم العريس<input id="groomName" placeholder="اسم العريس"></label>
   <label>مدة كل صورة<select id="slideDuration"><option value="3">3 ثوانٍ</option><option value="4" selected>4 ثوانٍ</option><option value="5">5 ثوانٍ</option><option value="6">6 ثوانٍ</option></select></label>
  </div>
- <p class="couple-names" id="coupleNamesDisplay">أسماء العروسين ستظهر هنا بالذهبي</p>
  <div class="export-row"><button id="exportVideo" type="button">⏵ تصدير الفيديو</button><span id="exportStatus">أضف صورك أولاً ثم ابدأ الإخراج.</span></div>
  <canvas id="movieCanvas" width="1920" height="1080" hidden></canvas>
 </section>
@@ -254,17 +255,19 @@ main{position:relative;z-index:1}
   input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;const url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(img.dataset.oldObjectUrl||'');img.dataset.oldObjectUrl=url;};img.src=url;img.crossOrigin='';});
   slot.append(add,input);
  });
- const titleInput=document.getElementById('editTitle'),descInput=document.getElementById('editDescription');
+ const titleInput=document.getElementById('editTitle'),descInput=document.getElementById('editDescription'),galleryInput=document.getElementById('editGallery'),quoteInput=document.getElementById('editQuote');
  const bride=document.getElementById('brideName'),groom=document.getElementById('groomName');
  const names=document.getElementById('coupleNamesDisplay');
  function updateText(){
   const title=(titleInput.value||'Every frame. Every story.').trim();
   const h=document.querySelector('.hero h1');if(h){const parts=title.split(/\s*\.\s*/).filter(Boolean);h.innerHTML=parts.length>1?'<span>'+parts[0]+'.</span><span>'+parts.slice(1).join('. ')+'.</span>':'<span>'+title+'</span>';}
   const p=document.querySelector('.hero-copy p');if(p&&descInput.value)p.textContent=descInput.value;
+  const gp=document.querySelector('#gallery .section-intro');if(gp&&galleryInput.value)gp.textContent=galleryInput.value;
+  const quote=document.querySelector('.statement p');if(quote&&quoteInput.value){const q=quoteInput.value.split(/\\s+(?=It is a feeling)/);quote.textContent='“'+quoteInput.value+'”';}
   const a=bride.value.trim(),b=groom.value.trim();
   names.textContent=a||b?(a+'  ♥  '+b):'أسماء العروسين ستظهر هنا بالذهبي';
  }
- [titleInput,descInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));
+ [titleInput,descInput,galleryInput,quoteInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));
  const exportBtn=document.getElementById('exportVideo'),status=document.getElementById('exportStatus'),canvas=document.getElementById('movieCanvas'),ctx=canvas.getContext('2d');
  function coverImage(image,x,y,w,h,zoom){
   const iw=image.naturalWidth||image.videoWidth,ih=image.naturalHeight||image.videoHeight;if(!iw||!ih)return;
