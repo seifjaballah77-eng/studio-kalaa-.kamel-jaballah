@@ -447,7 +447,7 @@ body.studio-app .film-stage{z-index:1000}
   return Promise.all(mediaItems.map(item=>new Promise(resolve=>{
    if(item.element){resolve(item);return;}
    const el=item.type==='video'?document.createElement('video'):new Image();
-   if(item.type==='video'){el.muted=true;el.loop=true;el.playsInline=true;el.preload='auto';el.src=item.url;el.onloadedmetadata=()=>{item.element=el;el.play().catch(()=>{});resolve(item);};el.onerror=()=>resolve(null);}
+   if(item.type==='video'){el.muted=true;el.loop=true;el.playsInline=true;el.preload='auto';el.src=item.url;const ready=()=>{item.element=el;el.play().catch(()=>{});resolve(item);};el.onloadeddata=ready;el.onerror=()=>resolve(null);if(el.readyState>=2)ready();}
    else{el.onload=()=>{item.element=el;resolve(item);};el.onerror=()=>resolve(null);el.src=item.url;}
   }))).then(items=>items.filter(Boolean));
  }
@@ -625,7 +625,7 @@ body.studio-app .film-stage{z-index:1000}
   filmRecorder=null;stage.classList.remove('open');stage.setAttribute('aria-hidden','true');
  }
  function startFilm(mode){
-  prepareMedia().then(imgs=>{if(!imgs.length){status.textContent='أضف صورة أو فيديو واحداً على الأقل من مكتبة الوسائط.';return;}
+  prepareMedia().then(items=>{const imgs=items.map(item=>item.element).filter(Boolean);if(!imgs.length){status.textContent='أضف صورة أو فيديو واحداً على الأقل من مكتبة الوسائط.';return;}
   stopFilm();const resolution=Number(document.getElementById('filmResolution').value)||1080;W=resolution===2160?3840:1920;H=resolution===2160?2160:1080;canvas.width=W;canvas.height=H;
   filmMode=mode;stage.classList.add('open');stage.setAttribute('aria-hidden','false');filmStarted=performance.now();stageStatus.textContent=mode==='export'?'RECORDING HIGH QUALITY FILM':'CINEMATIC PREVIEW';
   if(mode==='export'){
@@ -645,7 +645,6 @@ body.studio-app .film-stage{z-index:1000}
    };
    filmRecorder.start();exportBtn.disabled=true;status.textContent='يُسجّل الفيلم الآن... اترك الصفحة مفتوحة حتى ينتهي.';
   }else status.textContent='المعاينة تعمل الآن؛ شاهد دخول الصور الحلزوني وحركة المشاهد.';
-  const total=intro=>intro;
   function frame(now){
    const elapsed=now-filmStarted,all=drawFilm(elapsed,imgs);
    if(elapsed<all)filmRAF=requestAnimationFrame(frame);
@@ -653,7 +652,7 @@ body.studio-app .film-stage{z-index:1000}
    else{stageStatus.textContent='انتهت المعاينة — يمكنك تشغيلها مرة أخرى.';status.textContent='انتهت معاينة الفيلم. يمكنك تعديل النصوص والصور ثم إعادة التشغيل.';}
   }
   filmRAF=requestAnimationFrame(frame);
-  });
+  }).catch(err=>{console.error(err);stage.classList.remove('open');status.textContent='تعذر تجهيز الصور أو الفيديو. جرّب حذف الملف الذي لا يفتح ثم إضافته من جديد.';});
  }
  previewBtn.addEventListener('click',()=>startFilm('preview'));
  exportBtn.addEventListener('click',()=>startFilm('export'));
