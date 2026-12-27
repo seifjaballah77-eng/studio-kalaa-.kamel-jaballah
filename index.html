@@ -202,7 +202,8 @@ main{position:relative;z-index:1}
 .film-stage-hint{color:#888;font-size:10px}
 @media(max-width:600px){.film-stage{padding:10px}.film-stage-bar{flex-wrap:wrap}}
 </style>
-<style id="studio-overhaul">\n/* Studio panels and image edge cleanup */
+<style id="studio-overhaul">
+/* Studio panels and image edge cleanup */
 body.studio-app .studio-workspace{align-items:start}
 body.studio-app .studio-controls{display:block}
 .studio-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
@@ -225,6 +226,7 @@ body.studio-app .studio-preview{min-width:0}
 body.studio-app{background:#090909}
 body.studio-app .topbar,body.studio-app main>.hero,body.studio-app main>#work,body.studio-app main>.statement,body.studio-app main>#gallery,body.studio-app main>#contact,body.studio-app footer{display:none!important}
 body.studio-app main{padding-top:0}
+body.studio-app .scroll-photo-orbit{display:none!important}
 body.studio-app .customizer{min-height:100vh;padding:34px clamp(16px,3vw,48px) 70px;background:radial-gradient(ellipse at 85% 0%,#252016 0,transparent 38%),#090909}
 body.studio-app .studio-topline{max-width:1500px;margin:0 auto 24px}
 body.studio-app .studio-topline h2{font-size:clamp(34px,5vw,58px)}
@@ -543,7 +545,8 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
  let filmRAF=0,filmStarted=0,filmMode='preview',filmRecorder=null,filmStream=null,filmChunks=[],filmCancel=false,filmBusy=false;
   function setFilmBusy(busy){filmBusy=busy;previewBtn.disabled=busy;exportBtn.disabled=busy;}
  const duration=()=>Math.max(3,Number(document.getElementById('slideDuration').value)||4)*1000;
-
+ function playFilmMedia(items){items.forEach(item=>{if(item.type==='video'&&item.element){try{item.element.currentTime=0;}catch(e){}item.element.play().catch(()=>{});}});}
+ function pauseFilmMedia(){mediaItems.forEach(item=>{if(item.type==='video'&&item.element){try{item.element.pause();}catch(e){}}});}
  function roundedImage(im,x,y,w,h,r=8,mode='cover'){
   if(!im)return;
   const iw=im.naturalWidth||im.videoWidth,ih=im.naturalHeight||im.videoHeight;
@@ -689,6 +692,7 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
   filmStream=null;filmRecorder=null;filmChunks=[];
  }
  function stopFilm(cancelled=true){
+  pauseFilmMedia();
   if(filmRAF){cancelAnimationFrame(filmRAF);filmRAF=0;}
   if(filmRecorder&&filmRecorder.state!=='inactive'){filmCancel=cancelled;try{filmRecorder.stop();}catch(e){releaseFilmResources();setFilmBusy(false);}}
   else{releaseFilmResources();setFilmBusy(false);}
@@ -700,6 +704,7 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
   prepareMedia().then(items=>{
    const imgs=items.map(item=>item.element).filter(Boolean);
    if(!imgs.length)throw new Error('أضف صورة أو فيديو واحداً على الأقل من مكتبة الوسائط.');
+   playFilmMedia(items);
    const resolution=Number(document.getElementById('filmResolution').value)||1080;
    W=resolution===2160?3840:1920;H=resolution===2160?2160:1080;
    canvas.width=W;canvas.height=H;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
@@ -726,7 +731,7 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
       stageStatus.textContent='اكتمل تصدير الفيلم بنجاح';
      }else if(wasCancelled)status.textContent='تم إلغاء التصدير.';
      else status.textContent='لم ينتج التسجيل ملفاً صالحاً. خفّض الدقة أو جرّب متصفحاً آخر.';
-     releaseFilmResources();setFilmBusy(false);
+     pauseFilmMedia();releaseFilmResources();setFilmBusy(false);
     };
     filmRecorder.start(1000);status.textContent='يُسجّل الفيلم الآن. اترك الصفحة مفتوحة حتى يكتمل.';
    }else{filmCancel=false;status.textContent='المعاينة تعمل الآن.';}
@@ -738,7 +743,7 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
      const all=drawFilm(elapsed,imgs);
      if(elapsed<all)filmRAF=requestAnimationFrame(frame);
      else if(filmMode==='export'){filmRAF=0;stageStatus.textContent='FINISHING EXPORT';if(filmRecorder&&filmRecorder.state!=='inactive')filmRecorder.stop();}
-     else{filmRAF=0;stageStatus.textContent='انتهت المعاينة';status.textContent='اكتملت المعاينة. يمكنك تعديل المشروع ثم تشغيلها مجدداً.';setFilmBusy(false);}
+     else{filmRAF=0;stageStatus.textContent='انتهت المعاينة';status.textContent='اكتملت المعاينة. يمكنك تعديل المشروع ثم تشغيلها مجدداً.';pauseFilmMedia();setFilmBusy(false);}
     }catch(error){
      console.error(error);filmRAF=0;status.textContent='توقف عرض الفيلم بسبب ملف وسائط غير صالح. جرّب حذف آخر ملف أضفته.';
      if(filmMode==='export'&&filmRecorder&&filmRecorder.state!=='inactive'){filmCancel=true;filmRecorder.stop();}
@@ -747,7 +752,7 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
    }
    filmRAF=requestAnimationFrame(frame);
   }).catch(error=>{
-   console.error(error);releaseFilmResources();stage.classList.remove('open');stage.setAttribute('aria-hidden','true');
+   console.error(error);pauseFilmMedia();releaseFilmResources();stage.classList.remove('open');stage.setAttribute('aria-hidden','true');
    status.textContent=error&&error.message?error.message:'تعذر تجهيز الوسائط. تحقق من الملفات ثم حاول مجدداً.';
    setFilmBusy(false);
   });
@@ -787,7 +792,7 @@ function captureRealPhoto(){
  const url=photoCanvas.toDataURL('image/png');document.getElementById('capturedPhoto').src=url;document.getElementById('downloadPhoto').href=url;
  capturePreview.hidden=false;camStatus.textContent='● PHOTO CAPTURED';
 }
-window.addEventListener('beforeunload',()=>{if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());mediaItems.forEach(item=>{try{URL.revokeObjectURL(item.url);}catch(e){}});});
+window.addEventListener('beforeunload',()=>{if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());});
 powerButton.addEventListener('click',startLiveCamera);
 document.getElementById('startCamera').addEventListener('click',startLiveCamera);
 document.getElementById('shutterButton').addEventListener('click',captureRealPhoto);
@@ -836,8 +841,7 @@ function updatePhotoWaterfall(){
 window.addEventListener('scroll',updatePhotoWaterfall,{passive:true});
 window.addEventListener('resize',updatePhotoWaterfall);
 updatePhotoWaterfall();
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
 </script>
 </body>
 </html>
