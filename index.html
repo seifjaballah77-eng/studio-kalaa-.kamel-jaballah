@@ -107,6 +107,39 @@ main{position:relative;z-index:1}
  .scroll-photo-trail img{height:88px;padding:2px}
 }
 
+
+/* Editable photo slots */
+.photo-slot{position:relative;overflow:hidden}
+.photo-slot>img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-slot .add-photo{position:absolute;z-index:8;top:10px;right:10px;width:39px;height:39px;border:1px solid #e2c18e;background:#080808c9;color:#e8c995;border-radius:50%;font:28px/1 'DM Sans';cursor:pointer;display:grid;place-items:center;box-shadow:0 5px 20px #0008;transition:.2s}
+.photo-slot .add-photo:hover{background:#d2b17d;color:#111;transform:scale(1.08)}
+.photo-slot .photo-input{display:none}
+.service .service-photo-slot{position:absolute;inset:0;width:100%;height:100%}
+.service-photo-slot>img{width:100%;height:100%}
+.gallery .gallery-photo-slot{width:100%;height:390px}
+.gallery .gallery-photo-slot:nth-child(2){height:490px;margin-top:70px}
+.gallery .gallery-photo-slot:nth-child(3){height:330px;margin-top:25px}
+.photo-orbit .orbit-photo-slot{width:clamp(155px,18vw,245px);height:clamp(205px,24vw,305px);flex:0 0 auto}
+.photo-orbit .orbit-photo-slot>img{width:100%;height:100%}
+.scroll-photo-orbit .waterfall-photo-slot{position:absolute;left:0;top:0;width:clamp(125px,13vw,178px);height:clamp(170px,18vw,235px);will-change:transform}
+.scroll-photo-orbit .waterfall-photo-slot>img{width:100%;height:100%;border:1px solid #d6bd91;padding:4px;background:#111;box-shadow:0 14px 34px #000b}
+.customizer{padding:100px var(--pad);background:linear-gradient(145deg,#15130f,#090909 60%);border-top:1px solid #c6a77a44;border-bottom:1px solid #c6a77a44}
+.customizer-head{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-bottom:35px}
+.customizer h2{font:italic clamp(38px,5vw,64px) 'Playfair Display';margin:12px 0}
+.customizer-head p{color:#aaa;line-height:1.8}
+.export-mark{border:1px solid #c6a77a;color:#c6a77a;padding:18px 24px;text-align:center;font:700 22px 'DM Sans';letter-spacing:.16em}
+.export-mark span{font:9px 'DM Sans';letter-spacing:.2em}
+.edit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.edit-fields label{display:flex;flex-direction:column;gap:8px;color:#d8c7aa;font-size:13px}
+.edit-fields input,.edit-fields select{width:100%;background:#090909;border:1px solid #ffffff2b;color:#f4f1eb;padding:14px;border-radius:2px;font:14px 'Tajawal';outline:none}
+.edit-fields input:focus,.edit-fields select:focus{border-color:#c6a77a}
+.couple-names{color:#d9b77e;text-align:center;font:italic 30px 'Playfair Display';margin:32px 0}
+.export-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.export-row button{border:0;background:#c6a77a;color:#090909;padding:16px 26px;font:700 14px 'Tajawal';cursor:pointer}
+.export-row button:disabled{opacity:.5;cursor:wait}
+#exportStatus{color:#aaa;font-size:13px}
+@media(max-width:800px){.gallery .gallery-photo-slot{height:250px!important;margin:0!important}.photo-orbit .orbit-photo-slot{width:clamp(125px,32vw,175px);height:clamp(165px,42vw,225px)}.scroll-photo-orbit .waterfall-photo-slot{width:clamp(76px,22vw,100px);height:clamp(108px,30vw,142px)}.customizer{padding:75px var(--pad)}.customizer-head{align-items:flex-start}.export-mark{font-size:16px;padding:12px}.edit-fields{grid-template-columns:1fr}.couple-names{font-size:24px}}
+
 </style>
 </head>
 <body>
@@ -178,6 +211,20 @@ main{position:relative;z-index:1}
 <img loading="lazy" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900&auto=format&fit=crop&q=85" alt="Wedding details">
 </div>
 </section>
+
+<section class="customizer" id="edit-studio">
+ <div class="customizer-head"><div><div class="eyebrow">YOUR CREATIVE STUDIO</div><h2>اصنع فيلمك الخاص</h2><p>أضف صورك من علامات ＋، وعدّل النصوص وأسماء العروسين، ثم صدّر العرض كفيديو.</p></div><div class="export-mark">MP4<br><span>VIDEO STUDIO</span></div></div>
+ <div class="edit-fields">
+  <label>العنوان الرئيسي<input id="editTitle" value="Every frame. Every story."></label>
+  <label>الوصف<input id="editDescription" value="نحوّل اللحظات العابرة إلى صور تبقى معك."></label>
+  <label>اسم العروس<input id="brideName" placeholder="اسم العروس"></label>
+  <label>اسم العريس<input id="groomName" placeholder="اسم العريس"></label>
+  <label>مدة كل صورة<select id="slideDuration"><option value="3">3 ثوانٍ</option><option value="4" selected>4 ثوانٍ</option><option value="5">5 ثوانٍ</option><option value="6">6 ثوانٍ</option></select></label>
+ </div>
+ <p class="couple-names" id="coupleNamesDisplay">أسماء العروسين ستظهر هنا بالذهبي</p>
+ <div class="export-row"><button id="exportVideo" type="button">⏵ تصدير الفيديو</button><span id="exportStatus">أضف صورك أولاً ثم ابدأ الإخراج.</span></div>
+ <canvas id="movieCanvas" width="1920" height="1080" hidden></canvas>
+</section>
 <section class="contact" id="contact">
 <div class="reveal"><div class="eyebrow">LET'S MAKE SOMETHING LAST</div><h2>Make it<br>memorable.</h2><p>هل لديك مناسبة قادمة أو تريد حجز جلسة تصوير؟ تواصل معنا لنرتب التفاصيل.</p></div>
 <div class="contact-links reveal">
@@ -189,6 +236,82 @@ main{position:relative;z-index:1}
 </main>
 <footer><span>© 2026 KAMEL JABALLAH STUDIO</span><span>PHOTOGRAPHY WITH INTENTION.</span></footer>
 <script>
+
+
+
+/* Photo upload controls + live text customization + cinematic video export */
+(function(){
+ const photoNodes=[...document.querySelectorAll('main img, .scroll-photo-orbit img, .photo-orbit img')].filter(im=>!['capturedPhoto'].includes(im.id));
+ photoNodes.forEach((img,index)=>{
+  const parent=img.parentElement;
+  const slot=document.createElement('div');
+  slot.className='photo-slot '+(parent.classList.contains('service')?'service-photo-slot':parent.classList.contains('gallery')?'gallery-photo-slot':parent.classList.contains('photo-orbit')?'orbit-photo-slot':parent.classList.contains('scroll-photo-orbit')?'waterfall-photo-slot':'');
+  parent.insertBefore(slot,img);slot.appendChild(img);
+  if(/^https?:/.test(img.src)){img.crossOrigin='anonymous';const src=img.src;img.src=src;}
+  const input=document.createElement('input');input.type='file';input.accept='image/*';input.className='photo-input';input.setAttribute('aria-label','اختيار صورة');
+  const add=document.createElement('button');add.type='button';add.className='add-photo';add.textContent='+';add.title='إضافة أو استبدال الصورة';add.setAttribute('aria-label','إضافة أو استبدال الصورة');
+  add.addEventListener('click',()=>input.click());
+  input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;const url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(img.dataset.oldObjectUrl||'');img.dataset.oldObjectUrl=url;};img.src=url;img.crossOrigin='';});
+  slot.append(add,input);
+ });
+ const titleInput=document.getElementById('editTitle'),descInput=document.getElementById('editDescription');
+ const bride=document.getElementById('brideName'),groom=document.getElementById('groomName');
+ const names=document.getElementById('coupleNamesDisplay');
+ function updateText(){
+  const title=(titleInput.value||'Every frame. Every story.').trim();
+  const h=document.querySelector('.hero h1');if(h){const parts=title.split(/\s*\.\s*/).filter(Boolean);h.innerHTML=parts.length>1?'<span>'+parts[0]+'.</span><span>'+parts.slice(1).join('. ')+'.</span>':'<span>'+title+'</span>';}
+  const p=document.querySelector('.hero-copy p');if(p&&descInput.value)p.textContent=descInput.value;
+  const a=bride.value.trim(),b=groom.value.trim();
+  names.textContent=a||b?(a+'  ♥  '+b):'أسماء العروسين ستظهر هنا بالذهبي';
+ }
+ [titleInput,descInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));
+ const exportBtn=document.getElementById('exportVideo'),status=document.getElementById('exportStatus'),canvas=document.getElementById('movieCanvas'),ctx=canvas.getContext('2d');
+ function coverImage(image,x,y,w,h,zoom){
+  const iw=image.naturalWidth||image.videoWidth,ih=image.naturalHeight||image.videoHeight;if(!iw||!ih)return;
+  const scale=Math.max(w/iw,h/ih)*zoom,cw=w/scale,ch=h/scale,sx=(iw-cw)/2,sy=(ih-ch)/2;
+  ctx.drawImage(image,sx,sy,cw,ch,x,y,w,h);
+ }
+ exportBtn.addEventListener('click',async()=>{
+  const imgs=[...document.querySelectorAll('main .photo-slot img')].filter(im=>im.complete&&im.naturalWidth>0);
+  if(!imgs.length){status.textContent='أضف صورة واحدة على الأقل من علامة +.';return;}
+  if(!canvas.captureStream||!window.MediaRecorder){status.textContent='تسجيل الفيديو غير مدعوم في هذا المتصفح.';return;}
+  const mp4Types=['video/mp4;codecs=avc1.42E01E','video/mp4'];
+  const webmTypes=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  let mime=mp4Types.find(t=>MediaRecorder.isTypeSupported(t));
+  let extension='mp4';
+  if(!mime){mime=webmTypes.find(t=>MediaRecorder.isTypeSupported(t));extension='webm';}
+  if(!mime){status.textContent='المتصفح لا يدعم ترميز فيديو مناسباً.';return;}
+  exportBtn.disabled=true;status.textContent='جارٍ تجهيز الصور وتسجيل الفيلم... لا تغلق الصفحة.';
+  const stream=canvas.captureStream(30),chunks=[];
+  let recorder;
+  try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000});}
+  catch(e){exportBtn.disabled=false;status.textContent='تعذر بدء التصدير على هذا المتصفح.';return;}
+  const duration=Math.max(3,Number(document.getElementById('slideDuration').value)||4)*1000;
+  const total=imgs.length*duration;
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='Kamel-Jaballah-Studio-Film.'+extension;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);stream.getTracks().forEach(t=>t.stop());
+   exportBtn.disabled=false;
+   status.textContent=extension==='mp4'?'اكتمل تصدير فيديو MP4.':'متصفحك لا يدعم MP4؛ تم إخراج WebM بدلاً منه.';
+  };
+  recorder.start();
+  const start=performance.now();
+  function drawFrame(now){
+   const elapsed=now-start,index=Math.min(imgs.length-1,Math.floor(elapsed/duration)),local=(elapsed-index*duration)/duration;
+   ctx.fillStyle='#080808';ctx.fillRect(0,0,1920,1080);
+   const im=imgs[index];coverImage(im,0,0,1920,1080,1.04+local*.08);
+   const grad=ctx.createLinearGradient(0,520,0,1080);grad.addColorStop(0,'rgba(0,0,0,0)');grad.addColorStop(1,'rgba(0,0,0,.88)');ctx.fillStyle=grad;ctx.fillRect(0,0,1920,1080);
+   ctx.fillStyle='#c6a77a';ctx.fillRect(120,920,1680,2);
+   ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle='#f5f0e7';ctx.font='bold 58px Tajawal, sans-serif';ctx.fillText((bride.value.trim()||'')+(bride.value.trim()&&groom.value.trim()?'  ♥  ':'')+(groom.value.trim()||''),1780,850);
+   ctx.fillStyle='#d4b47e';ctx.font='34px Tajawal, sans-serif';ctx.fillText('KAMEL JABALLAH  /  STUDIO',1780,980);
+   ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle='#ffffff';ctx.font='italic 48px Georgia,serif';ctx.fillText((titleInput.value||'Every frame. Every story.').slice(0,45),120,150);
+   if(elapsed<total)requestAnimationFrame(drawFrame);else{recorder.stop();}
+  }
+  requestAnimationFrame(drawFrame);
+ });
+})();
 
 
 const liveVideo=document.getElementById('liveVideo');
@@ -241,7 +364,7 @@ function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{co
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 // Two independent side streams follow scrolling without covering headings.
-const photoOrbitImages=[...document.querySelectorAll('.scroll-photo-orbit img')];
+const photoOrbitImages=[...document.querySelectorAll('.scroll-photo-orbit .photo-slot')];
 let waterfallFrame=false;
 function updatePhotoWaterfall(){
  if(waterfallFrame)return;
