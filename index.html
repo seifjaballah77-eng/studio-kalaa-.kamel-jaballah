@@ -534,12 +534,14 @@ body.studio-app .film-stage{z-index:2000;backdrop-filter:blur(12px)}
   if(previewCouple)previewCouple.textContent=(a||b)?(a+'  ♥  '+b):'أسماء العروسين';
   galleryNames.textContent=a||b?(a+'  ♥  '+b):'أسماء العروسين بالذهبي';
  }
- [titleInput,descInput,galleryInput,quoteInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));\n  updateText();
+ [titleInput,descInput,galleryInput,quoteInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));
+  updateText();
 
  const exportBtn=document.getElementById('exportVideo'),previewBtn=document.getElementById('previewFilm'),status=document.getElementById('exportStatus'),canvas=document.getElementById('movieCanvas'),ctx=canvas.getContext('2d'),stage=document.getElementById('filmStage'),closeFilm=document.getElementById('closeFilm'),stageStatus=document.getElementById('filmStageStatus');
  let W=canvas.width,H=canvas.height;
  document.body.classList.add("studio-app");
- let filmRAF=0,filmStarted=0,filmMode='preview',filmRecorder=null,filmStream=null,filmChunks=[],filmCancel=false,filmBusy=false;\n  function setFilmBusy(busy){filmBusy=busy;previewBtn.disabled=busy;exportBtn.disabled=busy;}
+ let filmRAF=0,filmStarted=0,filmMode='preview',filmRecorder=null,filmStream=null,filmChunks=[],filmCancel=false,filmBusy=false;
+  function setFilmBusy(busy){filmBusy=busy;previewBtn.disabled=busy;exportBtn.disabled=busy;}
  const duration=()=>Math.max(3,Number(document.getElementById('slideDuration').value)||4)*1000;
 
  function roundedImage(im,x,y,w,h,r=8,mode='cover'){
@@ -785,7 +787,8 @@ function captureRealPhoto(){
  const url=photoCanvas.toDataURL('image/png');document.getElementById('capturedPhoto').src=url;document.getElementById('downloadPhoto').href=url;
  capturePreview.hidden=false;camStatus.textContent='● PHOTO CAPTURED';
 }
-window.addEventListener('beforeunload',()=>{if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());mediaItems.forEach(item=>{try{URL.revokeObjectURL(item.url);}catch(e){}});});\npowerButton.addEventListener('click',startLiveCamera);
+window.addEventListener('beforeunload',()=>{if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());mediaItems.forEach(item=>{try{URL.revokeObjectURL(item.url);}catch(e){}});});
+powerButton.addEventListener('click',startLiveCamera);
 document.getElementById('startCamera').addEventListener('click',startLiveCamera);
 document.getElementById('shutterButton').addEventListener('click',captureRealPhoto);
 document.getElementById('takePhoto').addEventListener('click',captureRealPhoto);
