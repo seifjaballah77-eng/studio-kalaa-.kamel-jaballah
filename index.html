@@ -188,6 +188,19 @@ main{position:relative;z-index:1}
 @media(max-width:900px){.studio-workspace{grid-template-columns:1fr}.studio-preview{position:static;grid-row:1}.studio-topline{align-items:flex-start;flex-direction:column}.studio-status{align-self:flex-end}}
 @media(max-width:520px){.studio-controls,.studio-preview{padding:15px}.studio-step .step-state{display:none}.preview-title{font-size:30px}.preview-desc{font-size:10px}}
 
+
+/* Cinematic director / animated film preview */
+.director-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.director-actions button{flex:1;min-width:150px}
+#previewFilm{background:#171717!important;color:#e6d0a9!important;border:1px solid #c6a77a!important}
+.film-stage{position:fixed;z-index:1000;inset:0;background:#050505f5;display:none;align-items:center;justify-content:center;padding:24px}
+.film-stage.open{display:flex}
+.film-stage-inner{width:min(1100px,100%);position:relative}
+.film-stage canvas{display:block;width:100%;aspect-ratio:16/9;background:#080808;border:1px solid #c6a77a55;box-shadow:0 25px 90px #000}
+.film-stage-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 2px;color:#c6a77a;font:11px 'Tajawal'}
+.film-stage-bar button{border:1px solid #c6a77a;background:#111;color:#e8d3ae;padding:9px 16px;cursor:pointer;font:12px 'Tajawal'}
+.film-stage-hint{color:#888;font-size:10px}
+@media(max-width:600px){.film-stage{padding:10px}.film-stage-bar{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -292,11 +305,11 @@ main{position:relative;z-index:1}
     <div class="preview-bottom"><span>MONASTIR · TUNISIA</span><span>01 — FILM</span></div>
    </div>
    <div class="preview-caption"><span>معاينة الهوية النصية</span><span>تتحدث تلقائياً مع التعديلات</span></div>
-   <div class="export-box"><div><b>تجهيز الفيلم النهائي</b><small>حركة الصور والنصوص + إخراج فيديو</small></div><div class="export-mark">MP4</div><button id="exportVideo" type="button">⏵ تصدير الفيديو</button><span id="exportStatus">أضف صورك ثم ابدأ الإخراج.</span></div>
+   <div class="export-box"><div><b>تجهيز الفيلم النهائي</b><small>حركة الصور والنصوص + إخراج فيديو</small></div><div class="export-mark">MP4</div><div class="director-actions"><button id="previewFilm" type="button">▶ معاينة الفيلم السينمائي</button><button id="exportVideo" type="button">⬇ تصدير الفيديو</button></div><span id="exportStatus">ابدأ بالمعاينة؛ الصور ستدخل في حركة حلزونية ثم تتحول إلى مشاهد سينمائية.</span></div>
   </aside>
  </div>
  <p class="couple-names" id="coupleNamesDisplay">أسماء العروسين ستظهر هنا بالذهبي</p>
- <canvas id="movieCanvas" width="1920" height="1080" hidden></canvas>
+ <div class="film-stage" id="filmStage" aria-hidden="true"><div class="film-stage-inner"><canvas id="movieCanvas" width="1280" height="720"></canvas><div class="film-stage-bar"><span id="filmStageStatus">KAMEL JABALLAH / CINEMATIC FILM</span><span class="film-stage-hint">عرض تجريبي للحركة — Esc للإغلاق</span><button id="closeFilm" type="button">إغلاق ×</button></div></div></div>
 </section>
 <section class="contact" id="contact">
 <div class="reveal"><div class="eyebrow">LET'S MAKE SOMETHING LAST</div><h2>Make it<br>memorable.</h2><p>هل لديك مناسبة قادمة أو تريد حجز جلسة تصوير؟ تواصل معنا لنرتب التفاصيل.</p></div>
@@ -346,52 +359,102 @@ main{position:relative;z-index:1}
   galleryNames.textContent=a||b?(a+'  ♥  '+b):'أسماء العروسين بالذهبي';
  }
  [titleInput,descInput,galleryInput,quoteInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));
- const exportBtn=document.getElementById('exportVideo'),status=document.getElementById('exportStatus'),canvas=document.getElementById('movieCanvas'),ctx=canvas.getContext('2d');
- function coverImage(image,x,y,w,h,zoom){
-  const iw=image.naturalWidth||image.videoWidth,ih=image.naturalHeight||image.videoHeight;if(!iw||!ih)return;
-  const scale=Math.max(w/iw,h/ih)*zoom,cw=w/scale,ch=h/scale,sx=(iw-cw)/2,sy=(ih-ch)/2;
-  ctx.drawImage(image,sx,sy,cw,ch,x,y,w,h);
+
+ const exportBtn=document.getElementById('exportVideo'),previewBtn=document.getElementById('previewFilm'),status=document.getElementById('exportStatus'),canvas=document.getElementById('movieCanvas'),ctx=canvas.getContext('2d'),stage=document.getElementById('filmStage'),closeFilm=document.getElementById('closeFilm'),stageStatus=document.getElementById('filmStageStatus');
+ const W=canvas.width,H=canvas.height;
+ let filmRAF=0,filmStarted=0,filmMode='preview',filmRecorder=null,filmStream=null,filmChunks=[];
+ const duration=()=>Math.max(3,Number(document.getElementById('slideDuration').value)||4)*1000;
+ function roundedImage(im,x,y,w,h,r=8){
+  if(!im||!im.naturalWidth)return;
+  const iw=im.naturalWidth,ih=im.naturalHeight,scale=Math.max(w/iw,h/ih),sw=w/scale,sh=h/scale;
+  ctx.save();ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.clip();ctx.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h);ctx.restore();
  }
- exportBtn.addEventListener('click',async()=>{
-  const imgs=[...document.querySelectorAll('main .photo-slot img')].filter(im=>im.complete&&im.naturalWidth>0);
-  if(!imgs.length){status.textContent='أضف صورة واحدة على الأقل من علامة +.';return;}
-  if(!canvas.captureStream||!window.MediaRecorder){status.textContent='تسجيل الفيديو غير مدعوم في هذا المتصفح.';return;}
-  const mp4Types=['video/mp4;codecs=avc1.42E01E','video/mp4'];
-  const webmTypes=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
-  let mime=mp4Types.find(t=>MediaRecorder.isTypeSupported(t));
-  let extension='mp4';
-  if(!mime){mime=webmTypes.find(t=>MediaRecorder.isTypeSupported(t));extension='webm';}
-  if(!mime){status.textContent='المتصفح لا يدعم ترميز فيديو مناسباً.';return;}
-  exportBtn.disabled=true;status.textContent='جارٍ تجهيز الصور وتسجيل الفيلم... لا تغلق الصفحة.';
-  const stream=canvas.captureStream(30),chunks=[];
-  let recorder;
-  try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000});}
-  catch(e){exportBtn.disabled=false;status.textContent='تعذر بدء التصدير على هذا المتصفح.';return;}
-  const duration=Math.max(3,Number(document.getElementById('slideDuration').value)||4)*1000;
-  const total=imgs.length*duration;
-  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
-   a.href=url;a.download='Kamel-Jaballah-Studio-Film.'+extension;document.body.appendChild(a);a.click();a.remove();
-   setTimeout(()=>URL.revokeObjectURL(url),60000);stream.getTracks().forEach(t=>t.stop());
-   exportBtn.disabled=false;
-   status.textContent=extension==='mp4'?'اكتمل تصدير فيديو MP4.':'متصفحك لا يدعم MP4؛ تم إخراج WebM بدلاً منه.';
-  };
-  recorder.start();
-  const start=performance.now();
-  function drawFrame(now){
-   const elapsed=now-start,index=Math.min(imgs.length-1,Math.floor(elapsed/duration)),local=(elapsed-index*duration)/duration;
-   ctx.fillStyle='#080808';ctx.fillRect(0,0,1920,1080);
-   const im=imgs[index];coverImage(im,0,0,1920,1080,1.04+local*.08);
-   const grad=ctx.createLinearGradient(0,520,0,1080);grad.addColorStop(0,'rgba(0,0,0,0)');grad.addColorStop(1,'rgba(0,0,0,.88)');ctx.fillStyle=grad;ctx.fillRect(0,0,1920,1080);
-   ctx.fillStyle='#c6a77a';ctx.fillRect(120,920,1680,2);
-   ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle='#f5f0e7';ctx.font='bold 58px Tajawal, sans-serif';ctx.fillText((bride.value.trim()||'')+(bride.value.trim()&&groom.value.trim()?'  ♥  ':'')+(groom.value.trim()||''),1780,850);
-   ctx.fillStyle='#d4b47e';ctx.font='34px Tajawal, sans-serif';ctx.fillText('KAMEL JABALLAH  /  STUDIO',1780,980);
-   ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle='#ffffff';ctx.font='italic 48px Georgia,serif';ctx.fillText((titleInput.value||'Every frame. Every story.').slice(0,45),120,150);
-   if(elapsed<total)requestAnimationFrame(drawFrame);else{recorder.stop();}
+ function drawFilm(t,imgs){
+  const intro=4200,per=duration(),total=intro+imgs.length*per;
+  ctx.fillStyle='#080808';ctx.fillRect(0,0,W,H);
+  const gold='#c6a77a',white='#f4efe6';
+  if(t<intro){
+   const p=Math.min(1,t/intro);
+   // Spiral arrival: photographs travel from a tight central orbit into a broad cinematic helix.
+   imgs.forEach((im,i)=>{
+    const phase=p* Math.PI*2.15 + i*.88;
+    const radius=25+p*(110+i*13);
+    const x=W/2+Math.cos(phase)*radius;
+    const y=H/2+Math.sin(phase)*radius*.62;
+    const scale=.08+p*.34;
+    const w=220*scale,h=285*scale;
+    ctx.save();ctx.translate(x,y);ctx.rotate(phase*.18+(i%2?-.12:.12));ctx.globalAlpha=Math.min(1,p*1.7);
+    ctx.shadowColor='#000';ctx.shadowBlur=24;ctx.strokeStyle=gold;ctx.lineWidth=2;
+    ctx.fillStyle='#111';ctx.fillRect(-w/2-5,-h/2-5,w+10,h+10);
+    if(im&&im.naturalWidth)roundedImage(im,-w/2,-h/2,w,h,4);
+    ctx.strokeRect(-w/2-5,-h/2-5,w+10,h+10);ctx.restore();
+   });
+   ctx.textAlign='center';ctx.direction='ltr';ctx.fillStyle=gold;ctx.font='13px sans-serif';ctx.fillText('KAMEL JABALLAH  /  STUDIO',W/2,H*.13);
+   ctx.fillStyle=white;ctx.font='italic 54px Georgia,serif';ctx.globalAlpha=Math.min(1,Math.max(0,(p-.35)*2));ctx.fillText('Every frame. Every story.',W/2,H*.87);ctx.globalAlpha=1;
+  }else{
+   const elapsed=t-intro,index=Math.min(imgs.length-1,Math.floor(elapsed/per)),local=Math.min(1,(elapsed-index*per)/per),im=imgs[index];
+   if(im&&im.naturalWidth){
+    const zoom=1.02+local*.07,iw=im.naturalWidth,ih=im.naturalHeight,scale=Math.max(W/iw,H/ih)*zoom,cw=W/scale,ch=H/scale;
+    const driftX=(local-.5)*Math.min(70,iw*.04),driftY=Math.sin(local*Math.PI)*16;
+    ctx.drawImage(im,(iw-cw)/2+driftX,(ih-ch)/2+driftY,cw,ch,0,0,W,H);
+   }
+   const shade=ctx.createLinearGradient(0,H*.42,0,H);shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.88)');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+   // Cinematic title and gold couple card reveal on the final shot.
+   const title=(titleInput.value||'Every frame. Every story.').trim();
+   ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle=white;ctx.font='italic 42px Georgia,serif';ctx.globalAlpha=Math.min(1,local*3);ctx.fillText(title.slice(0,52),70,105);ctx.globalAlpha=1;
+   const a=bride.value.trim(),b=groom.value.trim(),couple=[a,b].filter(Boolean).join('  ♥  ');
+   ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle=gold;ctx.font='italic 34px Georgia,serif';
+   if(couple)ctx.fillText(couple,W-75,H-105);
+   ctx.fillStyle=white;ctx.font='17px sans-serif';ctx.fillText((descInput.value||'').slice(0,90),W-75,H-65);
+   ctx.fillStyle=gold;ctx.fillRect(70,H-48,W-140,1);
+   ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle='#e6d5b5';ctx.font='11px sans-serif';ctx.fillText('KAMEL JABALLAH  /  STUDIO',70,H-25);
+   ctx.textAlign='right';ctx.fillText(String(index+1).padStart(2,'0')+'  /  '+String(imgs.length).padStart(2,'0'),W-70,H-25);
   }
-  requestAnimationFrame(drawFrame);
- });
+  return intro+imgs.length*per;
+ }
+ function getFilmImages(){
+  return [...document.querySelectorAll('main .photo-slot img')].filter(im=>im.complete&&im.naturalWidth>0);
+ }
+ function stopFilm(){
+  cancelAnimationFrame(filmRAF);filmRAF=0;
+  if(filmRecorder&&filmRecorder.state!=='inactive')filmRecorder.stop();
+  else if(filmStream){filmStream.getTracks().forEach(track=>track.stop());filmStream=null;}
+  filmRecorder=null;stage.classList.remove('open');stage.setAttribute('aria-hidden','true');
+ }
+ function startFilm(mode){
+  const imgs=getFilmImages();if(!imgs.length){status.textContent='أضف صورة واحدة على الأقل من علامة +.';return;}
+  stopFilm();filmMode=mode;stage.classList.add('open');stage.setAttribute('aria-hidden','false');filmStarted=performance.now();stageStatus.textContent=mode==='export'?'RECORDING CINEMATIC FILM':'CINEMATIC PREVIEW';
+  if(mode==='export'){
+   if(!canvas.captureStream||!window.MediaRecorder){stage.classList.remove('open');status.textContent='تسجيل الفيديو غير مدعوم في هذا المتصفح.';return;}
+   const mp4=['video/mp4;codecs=avc1.42E01E','video/mp4'],webm=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+   const mime=mp4.find(x=>MediaRecorder.isTypeSupported(x))||webm.find(x=>MediaRecorder.isTypeSupported(x));
+   if(!mime){stage.classList.remove('open');status.textContent='لا يوجد ترميز فيديو مدعوم في هذا المتصفح.';return;}
+   filmStream=canvas.captureStream(30);filmChunks=[];
+   try{filmRecorder=new MediaRecorder(filmStream,{mimeType:mime,videoBitsPerSecond:7000000});}
+   catch(e){stage.classList.remove('open');status.textContent='تعذر بدء تسجيل الفيديو.';return;}
+   filmRecorder.ondataavailable=e=>{if(e.data&&e.data.size)filmChunks.push(e.data);};
+   filmRecorder.onstop=()=>{
+    const ext=mime.indexOf('mp4')>=0?'mp4':'webm',blob=new Blob(filmChunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='Kamel-Jaballah-Cinematic-Film.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    if(filmStream)filmStream.getTracks().forEach(track=>track.stop());filmStream=null;filmRecorder=null;exportBtn.disabled=false;
+    status.textContent=ext==='mp4'?'اكتمل تصدير الفيلم السينمائي MP4.':'تم تصدير الفيلم بصيغة WebM؛ هذا المتصفح لا يتيح MP4.';
+   };
+   filmRecorder.start();exportBtn.disabled=true;status.textContent='يُسجّل الفيلم الآن... اترك الصفحة مفتوحة حتى ينتهي.';
+  }else status.textContent='المعاينة تعمل الآن؛ شاهد دخول الصور الحلزوني وحركة المشاهد.';
+  const total=intro=>intro;
+  function frame(now){
+   const elapsed=now-filmStarted,all=drawFilm(elapsed,imgs);
+   if(elapsed<all)filmRAF=requestAnimationFrame(frame);
+   else if(filmMode==='export'){if(filmRecorder&&filmRecorder.state!=='inactive')filmRecorder.stop();}
+   else{stageStatus.textContent='انتهت المعاينة — يمكنك تشغيلها مرة أخرى.';status.textContent='انتهت معاينة الفيلم. يمكنك تعديل النصوص والصور ثم إعادة التشغيل.';}
+  }
+  filmRAF=requestAnimationFrame(frame);
+ }
+ previewBtn.addEventListener('click',()=>startFilm('preview'));
+ exportBtn.addEventListener('click',()=>startFilm('export'));
+ closeFilm.addEventListener('click',stopFilm);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('open'))stopFilm();});
+
 })();
 
 
