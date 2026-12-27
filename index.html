@@ -499,6 +499,33 @@ body.studio-app .film-stage{z-index:1000}
    if(couple)ctx.fillText(couple,W-160,930);
    ctx.fillStyle='#635b50';ctx.font='18px sans-serif';ctx.fillText((descInput.value||'').slice(0,70),W-160,970);
    ctx.textAlign='center';ctx.direction='ltr';ctx.fillStyle='#8c806d';ctx.font='13px sans-serif';ctx.fillText(String(spreadIndex+1).padStart(2,'0')+'  /  '+String(spreads).padStart(2,'0'),W/2,H-78);
+   // Cinematic transition language changes from spread to spread.
+   if(local<.18&&spreadIndex>0){
+    const q=local/.18,ease=q*q*(3-2*q);
+    ctx.save();
+    if(spreadIndex%3===1){
+     const x=-W*.25+ease*W*1.5;
+     const beam=ctx.createLinearGradient(x-260,0,x+260,H);
+     beam.addColorStop(0,'rgba(198,167,122,0)');
+     beam.addColorStop(.48,'rgba(255,245,220,'+(.22*(1-q))+')');
+     beam.addColorStop(1,'rgba(198,167,122,0)');
+     ctx.fillStyle=beam;ctx.fillRect(68,62,W-136,H-124);
+    }else if(spreadIndex%3===2){
+     const radius=Math.max(W,H)*(.12+ease*.85);
+     const wash=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,radius);
+     wash.addColorStop(0,'rgba(255,250,238,'+(.16*(1-q))+')');
+     wash.addColorStop(1,'rgba(255,250,238,0)');
+     ctx.fillStyle=wash;ctx.fillRect(68,62,W-136,H-124);
+    }else{
+     const x=W-68-ease*(W-136);
+     const stripe=ctx.createLinearGradient(x-150,0,x+150,0);
+     stripe.addColorStop(0,'rgba(198,167,122,0)');
+     stripe.addColorStop(.5,'rgba(198,167,122,'+(.28*(1-q))+')');
+     stripe.addColorStop(1,'rgba(198,167,122,0)');
+     ctx.fillStyle=stripe;ctx.fillRect(68,62,W-136,H-124);
+    }
+    ctx.restore();
+   }
    // A soft page-curl sweep at the end of each spread.
    if(spreadIndex<spreads-1&&local>.82){
     const flip=Math.min(1,(local-.82)/.18),edge=W-68-flip*(W-136);
