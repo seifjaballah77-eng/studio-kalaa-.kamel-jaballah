@@ -278,6 +278,14 @@ main{position:relative;z-index:1}
  <div class="studio-topline"><div><div class="eyebrow">KAMEL JABALLAH / CREATIVE DESK</div><h2>استوديو صناعة الفيلم</h2><p>رتّب محتواك أولاً. هذه مساحة التحكم التي سنبني عليها حركة الفيلم السينمائية.</p></div><div class="studio-status"><span class="status-dot"></span> مساحة العمل جاهزة <b>01 / 03</b></div></div>
  <div class="studio-workspace">
   <div class="studio-controls">
+   <div class="media-library">
+    <div class="media-library-head"><div><b>مكتبة الوسائط</b><br><small id="mediaCount">لا توجد وسائط مضافة</small></div><label class="media-add-btn">＋ إضافة صور / فيديو<input id="mediaUpload" type="file" accept="image/*,video/*" multiple></label></div>
+    <div class="media-list" id="mediaList"><div class="media-empty">أضف صورك ومقاطعك من جهازك. يمكنك تغيير ترتيبها أو حذفها في أي وقت.</div></div>
+    <div class="quality-row">
+     <label>دقة التصدير<select id="filmResolution"><option value="1080" selected>Full HD · 1080p</option><option value="2160">4K · 2160p</option></select></label>
+     <label>جودة التسجيل<select id="filmBitrate"><option value="12000000">عالية جداً · 12 Mbps</option><option value="20000000" selected>احترافية · 20 Mbps</option><option value="35000000">قصوى · 35 Mbps</option></select></label>
+    </div>
+   </div>
    <div class="studio-step"><span>01</span><div><b>الصور والمشاهد</b><small>اختر صورك من علامات ＋ الموجودة على الصور في الموقع.</small></div><span class="step-state">MEDIA</span></div>
    <div class="studio-media-note"><div class="media-icon">＋</div><div><b>إدارة الصور</b><p>استبدل الصور التجريبية بصور الاستوديو. كل صورة تحتفظ بمكانها في المشهد.</p><a href="#gallery">الذهاب إلى معرض الصور ↗</a></div></div>
    <div class="studio-step"><span>02</span><div><b>النصوص والعناوين</b><small>خصص الكلمات التي ستظهر داخل الفيلم.</small></div><span class="step-state">TEXT</span></div>
@@ -325,6 +333,37 @@ main{position:relative;z-index:1}
 
 
 
+/* Full-screen creative studio workspace */
+body.studio-app{background:#090909}
+body.studio-app .topbar,body.studio-app main>.hero,body.studio-app main>#work,body.studio-app main>.statement,body.studio-app main>#gallery,body.studio-app main>#contact,body.studio-app footer{display:none!important}
+body.studio-app main{padding-top:0}
+body.studio-app .customizer{min-height:100vh;padding:34px clamp(16px,3vw,48px) 70px;background:radial-gradient(ellipse at 85% 0%,#252016 0,transparent 38%),#090909}
+body.studio-app .studio-topline{max-width:1500px;margin:0 auto 24px}
+body.studio-app .studio-topline h2{font-size:clamp(34px,5vw,58px)}
+body.studio-app .studio-workspace{max-width:1500px;margin:auto;grid-template-columns:minmax(340px,.85fr) minmax(480px,1.15fr);gap:22px}
+.media-library{background:#111;border:1px solid #ffffff18;padding:20px;margin:0 0 20px}
+.media-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.media-library-head b{font-size:17px}.media-library-head small{color:#999}
+.media-add-btn{background:var(--gold);color:#100e0a;border:0;padding:12px 17px;cursor:pointer;font-weight:800}
+.media-add-btn input{display:none}
+.media-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.media-card{position:relative;min-width:0;background:#1c1b19;border:1px solid #ffffff1b;padding:6px}
+.media-card img,.media-card video{display:block;width:100%;height:105px;object-fit:cover;background:#080808}
+.media-card .media-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ddd;font-size:11px;padding:7px 2px 4px;direction:ltr}
+.media-tools{display:flex;gap:4px}.media-tools button{flex:1;border:1px solid #ffffff20;background:#292723;color:#eee;padding:5px 2px;cursor:pointer;font-size:12px}
+.media-tools button:hover{border-color:var(--gold);color:var(--gold)}
+.media-empty{grid-column:1/-1;color:#999;font-size:13px;padding:20px;text-align:center;border:1px dashed #ffffff25}
+.quality-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.quality-row label{font-size:12px;color:#aaa}.quality-row select{display:block;width:100%;margin-top:7px;padding:11px;background:#1a1917;color:#fff;border:1px solid #ffffff25}
+body.studio-app .studio-media-note{display:none}
+body.studio-app .studio-preview{position:sticky;top:16px;align-self:start}
+body.studio-app .preview-screen{min-height:clamp(300px,48vw,590px)}
+body.studio-app .export-box{margin-top:14px}
+body.studio-app .couple-names{max-width:1500px;margin:20px auto}
+body.studio-app .film-stage{z-index:1000}
+@media(max-width:900px){body.studio-app .studio-workspace{grid-template-columns:1fr}body.studio-app .studio-preview{position:relative;top:auto}.media-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.media-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* Photo upload controls + live text customization + cinematic video export */
 (function(){
  const photoNodes=[...document.querySelectorAll('main img, .scroll-photo-orbit img, .photo-orbit img')].filter(im=>!['capturedPhoto'].includes(im.id));
@@ -340,6 +379,30 @@ main{position:relative;z-index:1}
   input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;const url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(img.dataset.oldObjectUrl||'');img.dataset.oldObjectUrl=url;};img.src=url;img.crossOrigin='';});
   slot.append(add,input);
  });
+ const mediaItems=[];
+ const mediaInput=document.getElementById('mediaUpload'),mediaList=document.getElementById('mediaList'),mediaCount=document.getElementById('mediaCount');
+ function renderMediaLibrary(){
+  mediaList.innerHTML='';mediaCount.textContent=mediaItems.length+' عنصر في المشروع';
+  if(!mediaItems.length){mediaList.innerHTML='<div class="media-empty">أضف صورك ومقاطعك من جهازك. يمكنك تغيير ترتيبها أو حذفها في أي وقت.</div>';return;}
+  mediaItems.forEach((item,index)=>{
+   const card=document.createElement('div');card.className='media-card';
+   const preview=item.type==='video'?document.createElement('video'):document.createElement('img');preview.src=item.url;
+   if(item.type==='video'){preview.muted=true;preview.playsInline=true;preview.preload='metadata';}
+   const name=document.createElement('span');name.className='media-name';name.textContent=(index+1)+'. '+item.name;
+   const tools=document.createElement('div');tools.className='media-tools';
+   [['↑',-1],['↓',1],['×',0]].forEach(([label,move])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=move===0?'حذف':move<0?'تقديم':'تأخير';b.addEventListener('click',()=>{if(move===0){URL.revokeObjectURL(item.url);mediaItems.splice(index,1);}else{const next=index+move;if(next<0||next>=mediaItems.length)return;[mediaItems[index],mediaItems[next]]=[mediaItems[next],mediaItems[index]];}renderMediaLibrary();});tools.append(b);});
+   card.append(preview,name,tools);mediaList.append(card);
+  });
+ }
+ mediaInput.addEventListener('change',()=>{[...(mediaInput.files||[])].forEach(file=>{if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))return;mediaItems.push({file,url:URL.createObjectURL(file),name:file.name,type:file.type.startsWith('video/')?'video':'image',element:null});});renderMediaLibrary();mediaInput.value='';});
+ function prepareMedia(){
+  return Promise.all(mediaItems.map(item=>new Promise(resolve=>{
+   if(item.element){resolve(item);return;}
+   const el=item.type==='video'?document.createElement('video'):new Image();
+   if(item.type==='video'){el.muted=true;el.loop=true;el.playsInline=true;el.preload='auto';el.src=item.url;el.onloadedmetadata=()=>{item.element=el;el.play().catch(()=>{});resolve(item);};el.onerror=()=>resolve(null);}
+   else{el.onload=()=>{item.element=el;resolve(item);};el.onerror=()=>resolve(null);el.src=item.url;}
+  }))).then(items=>items.filter(Boolean));
+ }
  const titleInput=document.getElementById('editTitle'),descInput=document.getElementById('editDescription'),galleryInput=document.getElementById('editGallery'),quoteInput=document.getElementById('editQuote');
  const bride=document.getElementById('brideName'),groom=document.getElementById('groomName');
  const names=document.getElementById('coupleNamesDisplay'),galleryNames=document.getElementById('galleryCoupleNames');
@@ -361,13 +424,15 @@ main{position:relative;z-index:1}
  [titleInput,descInput,galleryInput,quoteInput,bride,groom].forEach(el=>el.addEventListener('input',updateText));
 
  const exportBtn=document.getElementById('exportVideo'),previewBtn=document.getElementById('previewFilm'),status=document.getElementById('exportStatus'),canvas=document.getElementById('movieCanvas'),ctx=canvas.getContext('2d'),stage=document.getElementById('filmStage'),closeFilm=document.getElementById('closeFilm'),stageStatus=document.getElementById('filmStageStatus');
- const W=canvas.width,H=canvas.height;
+ let W=canvas.width,H=canvas.height;
+ document.body.classList.add("studio-app");
  let filmRAF=0,filmStarted=0,filmMode='preview',filmRecorder=null,filmStream=null,filmChunks=[];
  const duration=()=>Math.max(3,Number(document.getElementById('slideDuration').value)||4)*1000;
 
  function roundedImage(im,x,y,w,h,r=8,mode='cover'){
-  if(!im||!im.naturalWidth)return;
-  const iw=im.naturalWidth,ih=im.naturalHeight;
+  if(!im)return;
+  const iw=im.naturalWidth||im.videoWidth,ih=im.naturalHeight||im.videoHeight;
+  if(!iw||!ih)return;
   ctx.save();ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.clip();
   if(mode==='contain'){
    const scale=Math.min(w/iw,h/ih),dw=iw*scale,dh=ih*scale;
@@ -464,16 +529,7 @@ main{position:relative;z-index:1}
   }
   return total;
  }
- function getFilmImages(){
-  const nodes=[...document.querySelectorAll('#work .photo-slot img, #gallery .photo-slot img')];
-  const seen=new Set(),out=[];
-  nodes.forEach(im=>{
-   if(!im.complete||!im.naturalWidth)return;
-   const key=im.src.startsWith('blob:')?im.src:new URL(im.src,location.href).pathname;
-   if(seen.has(key))return;seen.add(key);out.push(im);
-  });
-  return out;
- }
+ function getFilmImages(){return mediaItems.map(x=>x.element).filter(Boolean);}
  function stopFilm(){
   cancelAnimationFrame(filmRAF);filmRAF=0;
   if(filmRecorder&&filmRecorder.state!=='inactive')filmRecorder.stop();
@@ -481,15 +537,16 @@ main{position:relative;z-index:1}
   filmRecorder=null;stage.classList.remove('open');stage.setAttribute('aria-hidden','true');
  }
  function startFilm(mode){
-  const imgs=getFilmImages();if(!imgs.length){status.textContent='أضف صورة واحدة على الأقل من علامة +.';return;}
-  stopFilm();filmMode=mode;stage.classList.add('open');stage.setAttribute('aria-hidden','false');filmStarted=performance.now();stageStatus.textContent=mode==='export'?'RECORDING CINEMATIC FILM':'CINEMATIC PREVIEW';
+  prepareMedia().then(imgs=>{if(!imgs.length){status.textContent='أضف صورة أو فيديو واحداً على الأقل من مكتبة الوسائط.';return;}
+  stopFilm();const resolution=Number(document.getElementById('filmResolution').value)||1080;W=resolution===2160?3840:1920;H=resolution===2160?2160:1080;canvas.width=W;canvas.height=H;
+  filmMode=mode;stage.classList.add('open');stage.setAttribute('aria-hidden','false');filmStarted=performance.now();stageStatus.textContent=mode==='export'?'RECORDING HIGH QUALITY FILM':'CINEMATIC PREVIEW';
   if(mode==='export'){
    if(!canvas.captureStream||!window.MediaRecorder){stage.classList.remove('open');status.textContent='تسجيل الفيديو غير مدعوم في هذا المتصفح.';return;}
    const mp4=['video/mp4;codecs=avc1.42E01E','video/mp4'],webm=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
    const mime=mp4.find(x=>MediaRecorder.isTypeSupported(x))||webm.find(x=>MediaRecorder.isTypeSupported(x));
    if(!mime){stage.classList.remove('open');status.textContent='لا يوجد ترميز فيديو مدعوم في هذا المتصفح.';return;}
    filmStream=canvas.captureStream(30);filmChunks=[];
-   try{filmRecorder=new MediaRecorder(filmStream,{mimeType:mime,videoBitsPerSecond:7000000});}
+   try{filmRecorder=new MediaRecorder(filmStream,{mimeType:mime,videoBitsPerSecond:Number(document.getElementById("filmBitrate").value)||20000000});}
    catch(e){stage.classList.remove('open');status.textContent='تعذر بدء تسجيل الفيديو.';return;}
    filmRecorder.ondataavailable=e=>{if(e.data&&e.data.size)filmChunks.push(e.data);};
    filmRecorder.onstop=()=>{
@@ -508,6 +565,7 @@ main{position:relative;z-index:1}
    else{stageStatus.textContent='انتهت المعاينة — يمكنك تشغيلها مرة أخرى.';status.textContent='انتهت معاينة الفيلم. يمكنك تعديل النصوص والصور ثم إعادة التشغيل.';}
   }
   filmRAF=requestAnimationFrame(frame);
+  });
  }
  previewBtn.addEventListener('click',()=>startFilm('preview'));
  exportBtn.addEventListener('click',()=>startFilm('export'));
